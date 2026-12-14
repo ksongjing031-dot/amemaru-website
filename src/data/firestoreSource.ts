@@ -1,7 +1,6 @@
 import {
   collection,
   doc,
-  FirestoreError,
   getDoc,
   getDocs,
   query,
@@ -30,8 +29,12 @@ function toDocData(id: string, data: DocumentData): DocData {
   return { ...(fromFirestore(data) as Record<string, unknown>), id };
 }
 
-function isPermissionDenied(error: unknown): boolean {
-  return error instanceof FirestoreError && error.code === 'permission-denied';
+/**
+ * Security Rules に読み込みを断られたか。
+ * Firestore Lite のエラーは instanceof FirestoreError が成り立たないことがあるので、code だけで判定する。
+ */
+export function isPermissionDenied(error: unknown): boolean {
+  return (error as { code?: unknown } | null)?.code === 'permission-denied';
 }
 
 export function createFirestoreSource(): DataSource {
