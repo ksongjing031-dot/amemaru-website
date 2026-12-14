@@ -1,0 +1,70 @@
+name: Seed
+
+# 本番の Firestore に初期データを入れる（手動で実行する）。
+# MOD のリポジトリを読み込んで初期データを作り、まだないものだけを入れる。
+# 作ったデータにはネタバレが入るので、リポジトリには保存しない（実行結果の報告だけ残す）。
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: '入れる範囲（例：jobs/,floors/。空ならすべて）'
+        required: false
+        default: ''
+      overwrite:
+        description: 'すでにあるデータも置き換える（管理画面で直した内容が消えます）'
+        type: boolean
+        default: false
+      dry_run:
+        description: '試しに実行する（書き込みはしない）'
+        type: boolean
+        default: true
+
+concurrency:
+  group: seed-production
+  cancel-in-progress: false
+
+jobs:
+  seed:
+    name: 初期データを入れる
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: MOD のリポジトリを読み込む
+        uses: actions/checkout@v5
+        with:
+          repository: ksongjing031-dot/amemaru-lost-connection
+          path: mod
+          lfs: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: 初期データを作る
+        run: node scripts/seed/build-production.mjs mod seed/production/out
+
+      - name: 報告を表示する
+        run: cat seed/production/out/report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 鍵を読み込む
+        env:
+          SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          if [ -z "$SERVICE_ACCOUNT" ]; then echo "::error::FIREBASE_SERVICE_ACCOUNT が未登録です"; exit 1; fi
+          KEY_FILE="$RUNNER_TEMP/service-account.json"
+          printf '%s' "$SERVICE_ACCOUNT" > "$KEY_FILE"
+          echo "GOOGLE_APPLICATION_CREDENTIALS=$KEY_FILE" >> "$GITHUB_ENV"
+          echo "FIREBASE_PROJECT_ID=$(jq -r .project_id "$KEY_FILE")" >> "$GITHUB_ENV"
+
+      - name: Firestore に入れる
+        env:
+          ONLY: ${{ inputs.only }}
+          OVERWRITE: ${{ inputs.overwrite }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          FLAGS=""
+          [ -n "$ONLY" ] && FLAGS="$FLAGS --only=$ONLY"
+          [ "$OVERWRITE" = "true" ] && FLAGS="$FLAGS --overwrite"
+          [ "$DRY_RUN" = "true" ] && FLAGS="$FLAGS --dry-run"
+          node scripts/seed/upload-production.mjs $FLAGS seed/production/out/data.json $(ls seed/production/*.json 2>/dev/null)

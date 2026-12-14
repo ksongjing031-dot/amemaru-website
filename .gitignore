@@ -32,3 +32,6 @@ Thumbs.db
 # ログ
 npm-debug.log*
 *.log
+
+# 本番用の初期データ（ネタバレを含むので入れない）
+seed/production/out/
