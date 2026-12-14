@@ -74,9 +74,11 @@ describe('入力の検証', () => {
     expect(validateInquiryForm({ ...valid, body: 'あ'.repeat(3001) }).body).toContain('3000文字まで');
   });
 
-  it('絵文字も1文字と数える', () => {
-    expect(countChars('😀😀')).toBe(2);
-    expect(validateInquiryForm({ ...valid, body: '😀'.repeat(3000) }).body).toBeUndefined();
+  it('絵文字は2文字と数える（Security Rules と同じ数え方）', () => {
+    expect(countChars('😀😀')).toBe(4);
+    expect(validateInquiryForm({ ...valid, body: '😀'.repeat(1500) }).body).toBeUndefined();
+    expect(validateInquiryForm({ ...valid, body: '😀'.repeat(1501) }).body).toBeDefined();
+    expect(validateInquiryForm({ ...valid, body: '😀'.repeat(5) }).body).toBeUndefined();
   });
 
   it('違反報告では、対象のプレイヤー名が必須', () => {

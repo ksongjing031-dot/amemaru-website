@@ -28,7 +28,8 @@ service firebase.storage {
     // 問い合わせを送ってから30分以内に、その問い合わせに書いたファイル名（1.png など）でだけ置ける。
     // 一度置いたファイルは上書きできない（create だけ許可）。
     match /inquiries/{inquiryId}/{fileName} {
-      allow create: if isImage()
+      allow create: if resource == null
+        && isImage()
         && request.resource.size <= 5 * 1024 * 1024
         && inquiryExpects(inquiryId, fileName);
       allow read, delete: if isAdmin();

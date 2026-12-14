@@ -144,9 +144,12 @@ export function isInquiryCategory(value: unknown): value is InquiryCategory {
   return INQUIRY_CATEGORIES.some((category) => category.id === value);
 }
 
-/** 文字数（絵文字なども1文字と数える） */
+/**
+ * 文字数。Security Rules と同じ数え方にする（UTF-16 の数。絵文字などは2文字と数える）。
+ * ルールのテスト「絵文字は2文字と数える」で、Emulator の数え方を確かめている。
+ */
 export function countChars(text: string): number {
-  return [...text].length;
+  return text.length;
 }
 
 const DATETIME_LOCAL = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/;

@@ -38,7 +38,7 @@ async function shrink(file: File, maxSide: number, quality: number): Promise<Blo
 }
 
 /**
- * 選ばれたファイルを確かめる。
+ * 選んだファイルを確かめる。
  * PNG・JPEG・WebP・GIF だけ受け付ける。5MB を超える画像は、縮小して JPEG にしてから送る。
  */
 export async function prepareImage(file: File): Promise<PrepareResult> {

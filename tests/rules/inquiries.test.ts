@@ -172,9 +172,11 @@ describe('問い合わせの作成（Firestore）', () => {
     await assertSucceeds(create(guestDb(), raw({ body: 'あ'.repeat(3000) })));
   });
 
-  it('絵文字も1文字と数える（フォームの数え方と同じ）', async () => {
-    await assertSucceeds(create(guestDb(), raw({ body: '😀'.repeat(3000) })));
-    await assertFails(create(guestDb(), raw({ body: '😀'.repeat(9) })));
+  it('絵文字は2文字と数える（フォームの数え方と同じ）', async () => {
+    await assertSucceeds(create(guestDb(), raw({ body: '😀'.repeat(1500) })));
+    await assertFails(create(guestDb(), raw({ body: '😀'.repeat(1501) })));
+    await assertSucceeds(create(guestDb(), raw({ body: '😀'.repeat(5) })));
+    await assertFails(create(guestDb(), raw({ body: '😀'.repeat(4) })));
   });
 
   it('型が違うと作成できない', async () => {
