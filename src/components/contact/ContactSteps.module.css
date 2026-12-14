@@ -1,0 +1,48 @@
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+  color: var(--color-text-sub);
+}
+
+.steps li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.steps li + li::before {
+  content: '';
+  width: 1.5rem;
+  height: 1px;
+  background: var(--color-border-strong);
+}
+
+.number {
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 50%;
+  font-weight: 700;
+}
+
+.current {
+  color: var(--color-gold-strong);
+  font-weight: 700;
+}
+
+.current .number {
+  border-color: var(--color-gold);
+  background: rgb(201 163 90 / 0.2);
+}
+
+.done .number {
+  border-color: var(--color-border-strong);
+  background: var(--color-surface-raised);
+}

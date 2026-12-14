@@ -5,6 +5,7 @@
 import { NotVisibleError, getSource, type DocData } from './source';
 import type {
   Boss,
+  ContactContent,
   Craftable,
   Faq,
   Floor,
@@ -47,7 +48,7 @@ async function queryPublished<T>(collectionPath: string): Promise<T[]> {
 
 // ---------- 1ページ1ドキュメント ----------
 
-export type SiteContentName = 'home' | 'start' | 'schedule' | 'penalties' | 'rulesMeta' | 'site' | 'privacy';
+export type SiteContentName = 'home' | 'start' | 'schedule' | 'penalties' | 'rulesMeta' | 'site' | 'privacy' | 'contact';
 
 interface SiteContentMap {
   home: HomeContent;
@@ -57,6 +58,7 @@ interface SiteContentMap {
   rulesMeta: RulesMetaContent;
   site: SiteSettings;
   privacy: PrivacyContent;
+  contact: ContactContent;
 }
 
 export function getSiteContent<K extends SiteContentName>(name: K): Promise<SiteContentMap[K] | null> {

@@ -22,11 +22,12 @@ import {
   writeBatch,
   type DocumentData,
 } from 'firebase/firestore/lite';
-import { connectStorageEmulator, getDownloadURL, getStorage, ref, uploadBytes } from 'firebase/storage';
+import { getDownloadURL, ref, uploadBytes } from 'firebase/storage';
 import { fromFirestore } from '../data/firestoreSource';
 import { startAppCheck } from '../lib/appCheck';
 import { useEmulators } from '../lib/config';
 import { EMULATOR_HOST, EMULATOR_PORTS, getDb, getFirebaseApp } from '../lib/firebase';
+import { getAppStorage } from '../lib/storage';
 
 let auth: Auth | undefined;
 
@@ -121,8 +122,7 @@ export async function uploadPublicImage(file: File, folder: string): Promise<str
   const error = validateImage(file);
   if (error) throw new Error(error);
   startAppCheck();
-  const storage = getStorage(getFirebaseApp());
-  if (useEmulators) connectStorageEmulator(storage, EMULATOR_HOST, EMULATOR_PORTS.storage);
+  const storage = getAppStorage();
   const safeName = file.name.replace(/[^\w.-]/g, '_');
   const objectRef = ref(storage, `public/${folder}/${Date.now()}-${safeName}`);
   await uploadBytes(objectRef, file, {
