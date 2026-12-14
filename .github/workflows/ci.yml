@@ -93,7 +93,7 @@ jobs:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p "$RUNNER_TEMP/shots"
-          find test-results -name '*.png' -exec cp --parents {} "$RUNNER_TEMP/shots/" \;
+          find test-results -name '*.png' -not -path '*/attachments/*' -exec cp --parents {} "$RUNNER_TEMP/shots/" \;
           cd "$RUNNER_TEMP/shots"
           echo "E2E のスクリーンショット（${GITHUB_REF_NAME} の ${GITHUB_SHA::7}）。CI が毎回上書きします。" > README.md
           git init -q -b e2e-screenshots
