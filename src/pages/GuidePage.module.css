@@ -1,0 +1,33 @@
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: var(--space-3);
+  max-width: 40rem;
+}
+
+.field {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  height: 100%;
+}
+
+.floorNumber {
+  font-family: var(--font-pixel);
+  font-size: var(--text-sm);
+  letter-spacing: 0.15em;
+  color: var(--color-blue-pale);
+}
+
+.upcoming {
+  border-style: dashed;
+  opacity: 0.85;
+}

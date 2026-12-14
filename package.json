@@ -17,7 +17,10 @@
     "test:rules": "vitest run --project rules",
     "check:words": "node scripts/check-banned-words.mjs",
     "emulators": "firebase emulators:start --project demo-amemaru",
-    "emulators:test": "firebase emulators:exec --only firestore,storage,auth --project demo-amemaru \"npm run test:rules\""
+    "emulators:test": "firebase emulators:exec --only firestore,storage,auth --project demo-amemaru \"npm run test:rules\"",
+    "dev:mock": "vite --mode mock",
+    "build:mock": "tsc -b && vite build --mode mock --outDir dist-mock",
+    "seed:dummy": "node scripts/seed-dummy.mjs"
   },
   "dependencies": {
     "@fontsource/silkscreen": "^5.3.1",
@@ -37,6 +40,7 @@
     "@vitejs/plugin-react": "^6.3.1",
     "eslint": "^10.17.0",
     "eslint-plugin-react-hooks": "^7.1.1",
+    "firebase-admin": "^14.6.0",
     "firebase-tools": "^15.39.0",
     "globals": "^17.15.0",
     "typescript": "~6.0.3",

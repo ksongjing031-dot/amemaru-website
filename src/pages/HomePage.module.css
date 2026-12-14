@@ -77,3 +77,143 @@
   font-weight: 400;
   color: var(--color-text-sub);
 }
+
+.catchCopy {
+  max-width: 36rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.125rem, 4.5vw, 1.625rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-shadow: 0 2px 12px rgb(0 0 0 / 0.8);
+}
+
+.version {
+  min-height: 1.5em;
+  font-size: var(--text-sm);
+  color: var(--color-text-sub);
+}
+
+.version strong {
+  color: var(--color-blue-pale);
+}
+
+/* 緊急のお知らせ */
+.urgent {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid rgb(255 143 143 / 0.6);
+  border-radius: var(--radius-md);
+  background: rgb(255 143 143 / 0.08);
+}
+
+.urgentList {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 700;
+}
+
+.urgentList a {
+  color: var(--color-text);
+}
+
+.more {
+  justify-self: end;
+  font-size: var(--text-sm);
+}
+
+.plainList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.featureIcon {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.featureMark {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--color-gold);
+  background: radial-gradient(circle, rgb(90 184 255 / 0.6) 0 30%, transparent 32%), rgb(201 163 90 / 0.12);
+  transform: rotate(45deg);
+  margin: var(--space-1);
+}
+
+.intro {
+  padding: var(--space-4);
+  border-left: 3px solid var(--color-gold);
+  background: rgb(201 163 90 / 0.05);
+}
+
+.story {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.storyText {
+  max-width: 44rem;
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  line-height: 2;
+}
+
+.subBlock {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.subTitle {
+  font-size: var(--text-lg);
+  color: var(--color-gold-strong);
+}
+
+.glossary {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.glossary > div {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.glossary dt {
+  font-weight: 700;
+  color: var(--color-blue-pale);
+}
+
+.glossary dd {
+  margin: 0;
+  color: var(--color-text-sub);
+}
+
+@media (min-width: 768px) {
+  .glossary > div {
+    grid-template-columns: 12rem 1fr;
+  }
+}
+
+.tower {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: var(--space-4);
+}
+
+.towerValue {
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
