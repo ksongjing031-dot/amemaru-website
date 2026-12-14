@@ -2,7 +2,13 @@
 node_modules/
 dist/
 dist-mock/
+dist-e2e/
 coverage/
+
+# 画面のテスト（E2E）の結果
+test-results/
+playwright-report/
+blob-report/
 
 # Firebase
 .firebase/

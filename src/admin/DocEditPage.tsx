@@ -33,7 +33,8 @@ export default function DocEditPage() {
   const [data, setData] = useState<Obj | null>(isNew ? { ...(def?.defaults ?? {}) } : null);
   const [slug, setSlug] = useState('');
   const [errors, setErrors] = useState<string[]>([]);
-  const [message, setMessage] = useState('');
+  // 新しく作ったあとは編集の画面に移るので、そこで「保存しました」を出す
+  const [message, setMessage] = useState(() => ((location.state as { saved?: boolean } | null)?.saved ? '保存しました。' : ''));
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
@@ -67,7 +68,10 @@ export default function DocEditPage() {
       }
       await saveDoc(path, data, { isNew });
       await afterSave(collectionPath, path, data);
-      if (isNew) navigate(`/admin/d/${path}`, { replace: true });
+      if (isNew) {
+        navigate(`/admin/d/${path}`, { replace: true, state: { saved: true } });
+        return;
+      }
       setMessage('保存しました。');
     } catch (e) {
       setErrors([`保存できませんでした：${e instanceof Error ? e.message : String(e)}`]);

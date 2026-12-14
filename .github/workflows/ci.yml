@@ -52,3 +52,41 @@ jobs:
       - run: npm ci
       - name: Emulator でルールのテスト
         run: npm run emulators:test
+
+  e2e:
+    name: 画面を通しで試す（E2E）
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Emulator のキャッシュ
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/firebase/emulators
+          key: firebase-emulators-${{ hashFiles('package-lock.json') }}
+      - name: ブラウザのキャッシュ
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ hashFiles('package-lock.json') }}
+      - run: npm ci
+      - name: ブラウザを入れる
+        run: npx playwright install --with-deps chromium
+      - name: Emulator とダミーデータで、公開ページ・お問い合わせ・管理画面を試す
+        run: npm run e2e
+      - name: 結果とスクリーンショットを残す（7日間）
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: e2e-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
