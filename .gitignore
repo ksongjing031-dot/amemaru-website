@@ -1,0 +1,33 @@
+# 依存パッケージ・ビルド結果
+node_modules/
+dist/
+coverage/
+
+# Firebase
+.firebase/
+firebase-debug.log*
+firestore-debug.log*
+storage-debug.log*
+ui-debug.log*
+database-debug.log*
+pubsub-debug.log*
+emulator-data/
+
+# 秘密の値（鍵・環境ごとの設定）
+*.local
+.env.local
+.env.*.local
+service-account*.json
+*-service-account.json
+gcp-key*.json
+
+# エディター・OS
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# ログ
+npm-debug.log*
+*.log
