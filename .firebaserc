@@ -1,5 +1,6 @@
 {
   "projects": {
-    "default": "demo-amemaru"
+    "default": "demo-amemaru",
+    "production": "amemaru-lost-connection"
   }
 }

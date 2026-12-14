@@ -1,0 +1,392 @@
+{
+  "siteContentDrafts/home": {
+    "catchCopy": "つながりが、この世界の力になる。",
+    "catchCopyCandidates": [
+      "つながりが、この世界の力になる。",
+      "ひとりでは開かない扉がある。",
+      "20日間、20階層。つながりで、塔の頂へ。"
+    ],
+    "introText": "AMEMARU: LOST CONNECTION は、Discordサーバー「あめまるさん」のための、Minecraft Java版 1.20.1（Forge）のMMORPG MODです。\n\n人と人のつながりが魔力になる世界「エルディア」で、街コネリアを拠点に、全20階層の塔の頂上をめざします。\n塔は20日間で1日に1階ずつ開いていき、ボスは仲間と連携しないと倒せません。\n戦うのが苦手な人も、装備づくり・取引・釣り・カジノ・街への寄付で、同じように世界を支えられます。",
+    "features": [
+      {
+        "title": "コンセプト",
+        "body": "人と人のつながりが魔力になる世界で、全20階層の塔の頂上をめざします。塔は20日間で1日に1階ずつ開いていきます。",
+        "order": 1
+      },
+      {
+        "title": "協力プレイ",
+        "body": "パーティは最大6人、レイドは最大3パーティ（18人）。塔には「ひとりでは開かない扉」「同時に踏む台」など、協力しないと進めない仕掛けがあります。",
+        "order": 2
+      },
+      {
+        "title": "ダンジョン・ボス戦",
+        "body": "5・10・15・20階には、章の最後の大ボスが待っています。ボスは仲間と連携しないと倒せません。",
+        "order": 3
+      },
+      {
+        "title": "職業",
+        "body": "戦闘職を1つと、生産職を1つ選びます。戦闘職はナイト・ウィザード・ヒーラー・アーチャー・ローグ・モンクの6つで、それぞれに2つの流派があります。",
+        "order": 4
+      },
+      {
+        "title": "生産・生活",
+        "body": "戦うのが苦手な人も、装備づくり・取引・釣り・カジノ・街への寄付で、同じように世界を支えられます。",
+        "order": 5
+      },
+      {
+        "title": "プレイヤー交流",
+        "body": "生産・商売・交流・娯楽・街づくりも「コネクション量」としてサーバー全体の力になります。結び札・今日の相棒・はじめましてボーナスなどの交流の仕組みがあります。",
+        "order": 6
+      }
+    ],
+    "worldStory": "人々の信頼や協力から、魔力が生まれる世界、エルディア。\nかつて栄えた魔法文明は伝説となり、いまの人々は小さな街や村で、魔物におびえながら暮らしています。\n\n世界では、人と人のつながりが切れていく「ロスト」が広がっています。ロストに侵された土地は荒れ、人は大切な人のことさえ思い出せなくなっていきます。\n\nある日、「あめまるさん」のメンバーは、塔にいちばん近い城壁都市コネリアの、巨大な結晶のそばで目を覚まします。\n見知らぬ世界の迷い人となったあなたたちは、冒険者ギルドに名前を書き、世界の中心にそびえる塔へ挑みます。",
+    "worldImages": [],
+    "glossary": [
+      { "term": "エルディア", "description": "物語の舞台の世界。人と人のつながりから魔力が生まれる" },
+      { "term": "コネクション", "description": "人と人の間に生まれる「糸」。集まると魔力になる" },
+      { "term": "ロスト", "description": "つながりが切れた跡にできる欠け。記憶・魔力・土地が欠けていく" },
+      { "term": "コネリア", "description": "塔にいちばん近い城壁都市。冒険の拠点で、街の中は安全" },
+      { "term": "大結晶", "description": "コネリア中央の巨大な結晶。人々のつながりを受け取り、街を魔物から守る結界を張っている" },
+      { "term": "塔", "description": "世界の中心にそびえる巨大な塔。全20階層" },
+      { "term": "ノット", "description": "ゲーム内の通貨" }
+    ],
+    "characters": [
+      { "name": "リリア", "description": "冒険者ギルドの受付。最初に出会う人。名簿への記入と職業の登録の窓口" },
+      { "name": "ガルド", "description": "冒険者ギルドのマスター" },
+      { "name": "セレナ", "description": "結びの教会の司祭。倒れた冒険者を呼び戻す" },
+      { "name": "ドラン", "description": "武器工房の親方" },
+      { "name": "ポッカ", "description": "釣り堀の主人。陽気な釣り好き" },
+      { "name": "ジゼル", "description": "カジノの支配人" },
+      { "name": "バルド", "description": "塔の門番" },
+      { "name": "ユノ", "description": "祈願所の巫女" }
+    ]
+  },
+
+  "siteContentDrafts/start": {
+    "requirements": [
+      { "item": "Minecraft に割り当てるメモリ", "minimum": "4GB", "recommended": "6GB" },
+      { "item": "PCのメモリ", "minimum": "8GB（内蔵グラフィックのPCは12GB）", "recommended": "16GB" },
+      { "item": "CPU", "minimum": "4コア", "recommended": "新しめのもの" },
+      { "item": "グラフィックのメモリ（VRAM）", "minimum": "2GB", "recommended": "6GB" },
+      { "item": "OS", "minimum": "64ビット", "recommended": "64ビット" }
+    ],
+    "recommendedRamGb": 6,
+    "minimumRamGb": 4,
+    "ramNote": "このMODは大きい（jar 約140MB・動くモデル425個・演出が多い）ため、推奨は6GBです。\nPCのメモリが8GBなら、4GBにしてください。\n多く割り当てすぎると、PC全体が重くなります。",
+    "serverAddress": "",
+    "steps": [
+      {
+        "title": "必要なものをそろえる",
+        "body": "- Minecraft Java Edition（購入済みのアカウント）\n- パソコン（上の「必要なもの・推奨スペック」を見てください）",
+        "order": 1
+      },
+      {
+        "title": "CurseForge アプリを入れる",
+        "body": "CurseForge の公式サイトからアプリをダウンロードして入れます。\n起動したら「Minecraft」を選び、画面の案内に沿って初期設定をします。",
+        "order": 2
+      },
+      {
+        "title": "MODパックのZIPをダウンロードする",
+        "body": "このページの上の「MODパックをダウンロード」ボタンから、ZIPファイルをダウンロードします。\n**ZIPは解凍しないでください。** そのまま次の手順で使います。",
+        "order": 3
+      },
+      {
+        "title": "CurseForge に取り込む",
+        "body": "1. CurseForge アプリの「Minecraft」タブで「Import」を押します。\n2. 「Import Profile .zip」の「Choose .zip file」を押し、ダウンロードしたZIPを選びます。\n3. 「Minecraft」タブに、新しいプロファイルとして入ります。",
+        "order": 4
+      },
+      {
+        "title": "メモリの割り当てを設定する",
+        "body": "1. CurseForge アプリの左下の歯車（設定）を押します。\n2. 「Minecraft」を選び、下のほうの「Java Settings」までスクロールします。\n3. 「Allocated Memory」のつまみを、推奨 6GB（6144MB）に合わせます。PCのメモリが8GBなら 4GB（4096MB）にします。\n4. 設定は自動で保存されます。",
+        "order": 5
+      },
+      {
+        "title": "起動する",
+        "body": "「Minecraft」タブで取り込んだプロファイルを選び、「Play」を押して起動します。",
+        "order": 6
+      },
+      {
+        "title": "サーバーに接続する",
+        "body": "1. タイトル画面で「マルチプレイ」を選びます。\n2. 「サーバーを追加」を押し、下のサーバーアドレスを入れます（コピーボタンを使えます）。\n3. 一覧に出たサーバーを選んで「サーバーに接続」を押します。",
+        "order": 7
+      }
+    ],
+    "updateGuide": "MODパックが更新されたら、このページから新しいZIPをダウンロードし、手順4と同じように CurseForge に取り込みます。\n\n- 新しいプロファイルとして入るので、取り込んだあとは新しいほうで起動してください。\n- サーバーに接続するには、サーバーと同じ版のMODパックが必要です。古い版のままだと接続できません。\n- キャラクターやアイテムはサーバーに保存されているので、取り込み直しても消えません。\n- キー設定などの個人の設定は、古いプロファイルに残ります。必要なら、新しいプロファイルで設定し直してください。\n- 古いプロファイルは、新しいほうで遊べることを確かめてから削除してかまいません。"
+  },
+
+  "faqs/import-invalid-file": {
+    "question": "取り込みで「Invalid File」と出る",
+    "answer": "- ダウンロードしたZIPを解凍していないか確かめてください。解凍せずに、ZIPのまま取り込みます。\n- このサイトからダウンロードした、正しいZIPか確かめてください（中に manifest.json が入っているZIPだけ取り込めます）。\n- ダウンロードが途中で止まった可能性もあります。もう一度ダウンロードしてください。",
+    "category": "import",
+    "order": 1,
+    "status": "draft"
+  },
+  "faqs/crash": {
+    "question": "起動しない・すぐに落ちる",
+    "answer": "メモリが足りない可能性があります。手順5の「メモリの割り当て」を、推奨 6GB（PCのメモリが8GBなら 4GB）にしてください。\n多く割り当てすぎても、PC全体が重くなります。",
+    "category": "launch",
+    "order": 2,
+    "status": "draft"
+  },
+  "faqs/cannot-connect": {
+    "question": "サーバーに入れない",
+    "answer": "MODパックの版がサーバーと違う可能性があります。このページの上で最新版を確かめ、古ければ「アップデートのしかた」の手順で入れ直してください。",
+    "category": "connect",
+    "order": 3,
+    "status": "draft"
+  },
+
+  "ruleSections/basic": {
+    "title": "基本ルール",
+    "body": "- ほかのプレイヤーを尊重し、みんなが楽しめるように遊ぶ\n- 運営（管理者）の指示に従う\n- 物語のネタバレを、チャットやDiscordで勝手に広めない（攻略の相談はOK。真相の書き込みは控える）",
+    "order": 1,
+    "status": "draft"
+  },
+  "ruleSections/harassment": {
+    "title": "暴言・ハラスメント",
+    "body": "- 暴言・誹謗中傷・差別・ハラスメント",
+    "order": 2,
+    "status": "draft"
+  },
+  "ruleSections/cheat": {
+    "title": "チート・不正MOD",
+    "body": "- チート、不正なMOD（X-Ray、自動クリック、キルオーラなど）、配布したMODパック以外のゲーム性を変えるMODの使用",
+    "order": 3,
+    "status": "draft"
+  },
+  "ruleSections/bug-abuse": {
+    "title": "バグの悪用",
+    "body": "- バグの悪用（アイテムやノットの増殖、倉庫・フリマ・カジノの不具合の利用、壁抜けなど）。見つけたら CONTACT から報告する",
+    "order": 4,
+    "status": "draft"
+  },
+  "ruleSections/trade": {
+    "title": "アイテムの受け渡し・不正取引",
+    "body": "- 同じパーティーのメンバー以外に、アイテムをただで渡すこと（手渡し・地面に落として拾わせる・チェストに入れて渡す など）\n    - パーティー外の人とアイテムをやり取りするときは、フリーマーケット（取引所・露店）でノットを払って、交易として行う\n    - 渡すためだけに一時的にパーティーを組んで、パーティー外の人に渡すのも禁止\n- フリマや取引での詐欺、ゲーム内のアイテムやノットを現実のお金で売り買いすること",
+    "order": 5,
+    "status": "draft"
+  },
+  "ruleSections/account": {
+    "title": "アカウント",
+    "body": "- 複数のアカウントを使って、コネクション量・ボーナス・報酬を不正に稼ぐこと\n- 他人のアカウントを使うこと、アカウントの貸し借り",
+    "order": 6,
+    "status": "draft"
+  },
+  "ruleSections/server-attack": {
+    "title": "サーバーへの攻撃",
+    "body": "- サーバーへの攻撃、わざと重くする行為",
+    "order": 7,
+    "status": "draft"
+  },
+
+  "siteContentDrafts/penalties": {
+    "rows": [
+      { "level": "1", "name": "注意・警告", "description": "" },
+      { "level": "2", "name": "一定期間の利用制限", "description": "チャットの制限など" },
+      { "level": "3", "name": "一時的なBAN", "description": "" },
+      { "level": "4", "name": "永久BAN", "description": "" }
+    ],
+    "note": "違反の重さと回数で、運営が判断します。\n不正に得たアイテム・ノット・称号は取り消します。"
+  },
+
+  "systems/party": {
+    "name": "パーティ・レイド",
+    "category": "coop",
+    "summary": "パーティは最大6人。パーティの画面（Uキー）やチャットで誘う・参加する。ギルドの掲示板でパーティ募集もできる。",
+    "specification": "- 経験値は近くのメンバーで分け合い、人数が多いほどボーナス\n- ドロップは一人ずつ抽選\n- レイドは最大3パーティ（18人）",
+    "usage": "",
+    "notes": "",
+    "images": [],
+    "status": "draft",
+    "order": 10
+  },
+  "systems/guild": {
+    "name": "冒険者ギルド",
+    "category": "coop",
+    "summary": "職業の登録、クエスト（デイリーあり）、パーティ募集、称号、冒険日誌（サーバーで起きた出来事の記録）、縁帳（一緒に遊んだ人の記録）。",
+    "specification": "",
+    "usage": "",
+    "notes": "",
+    "images": [],
+    "status": "draft",
+    "order": 20
+  },
+  "systems/market": {
+    "name": "フリーマーケット",
+    "category": "coop",
+    "summary": "2日目に開く。出品はすべて1つの取引所に載り、「市場の手帳」で街のどこからでも売り買いできる。露店で直接買うと手数料が安い。",
+    "specification": "",
+    "usage": "",
+    "notes": "パーティー外の人とのアイテムのやり取りは、ここでノットを使って行います。くわしくは [サーバールール](/rules) を見てください。",
+    "images": [],
+    "status": "draft",
+    "order": 30
+  },
+  "systems/donation": {
+    "name": "寄付と共同事業",
+    "category": "coop",
+    "summary": "中央広場の寄付台でノットを寄付すると、街の施設が育つ（湖畔の釣り場、料理屋、倉庫の出張窓口、広場の舞台など）。寄付した人の名前は銘板に残る。",
+    "specification": "",
+    "usage": "",
+    "notes": "",
+    "images": [],
+    "status": "draft",
+    "order": 40
+  },
+  "systems/tower": {
+    "name": "塔の階層",
+    "category": "combat",
+    "summary": "N日目にN階が開く（1日目に1階 … 20日目に20階）。日を進めるのは運営（管理者）。",
+    "specification": "- 第1章 失われた古代領域（1〜5階）\n- 第2章 凍てついた記憶（6〜10階）\n- 第3章 灼熱の深層（11〜15階）\n- 第4章 忘却された神域（16〜20階）\n- 5・10・15・20階は章の最後の大ボス",
+    "usage": "",
+    "notes": "",
+    "images": [],
+    "status": "draft",
+    "order": 50
+  },
+  "systems/revive": {
+    "name": "ダウン・蘇生・教会での復活",
+    "category": "combat",
+    "summary": "HPが0になると30秒の「ダウン」。そばで3秒しゃがみ続けると起こせる（ヒーラーは1.5秒。パーティでなくても起こせる）。",
+    "specification": "時間切れになると、結びの教会で復活する。代価として手持ちのノットの5%を失い、60秒間ステータスが少し下がる。経験値とアイテムは失わない。",
+    "usage": "",
+    "notes": "",
+    "images": [],
+    "status": "draft",
+    "order": 60
+  },
+  "systems/level": {
+    "name": "レベル・ステータス・スキルツリー",
+    "category": "growth",
+    "summary": "敵を倒して経験値を得てレベルアップ。ステータスポイントとスキルポイントを振る。職業ごとに2流派のスキルツリー。",
+    "specification": "",
+    "usage": "",
+    "notes": "",
+    "images": [],
+    "status": "draft",
+    "order": 70
+  },
+  "systems/gear": {
+    "name": "装備・レアドロップ・アクセサリー",
+    "category": "growth",
+    "summary": "装備にはレアリティがあり、章ごとに装備の世代が進む。アクセサリーはサブの能力がランダムで、装飾工房で厳選・強化・分解ができる。",
+    "specification": "",
+    "usage": "",
+    "notes": "",
+    "images": [],
+    "status": "draft",
+    "order": 80
+  },
+  "systems/gacha": {
+    "name": "祈願（ガチャ）",
+    "category": "growth",
+    "summary": "塔の入口の広間の巫女ユノに話して引く。ボスが落とす祈願札を使い、階ごとの祈願がある。限定の武器やアクセサリーが出る。ゲーム内のアイテムだけで引ける。",
+    "specification": "",
+    "usage": "",
+    "notes": "",
+    "images": [],
+    "status": "draft",
+    "order": 90
+  },
+  "systems/crafting": {
+    "name": "生産・クラフト",
+    "category": "life",
+    "summary": "生産職は、武器職人・防具職人・装飾師の3つ。それぞれの工房で装備やアクセサリーを作り、強化や修理も担う。",
+    "specification": "",
+    "usage": "",
+    "notes": "自分の装備をすべて自分で作ることはできないバランスです。職業どうしの取引が前提です。",
+    "images": [],
+    "status": "draft",
+    "order": 100
+  },
+  "systems/storage": {
+    "name": "個人倉庫",
+    "category": "life",
+    "summary": "倉庫で契約する、本人しか開けない保管庫。契約500ノット（27枠）、拡張して最大135枠。倒れても中身は失われない。",
+    "specification": "",
+    "usage": "",
+    "notes": "",
+    "images": [],
+    "status": "draft",
+    "order": 110
+  },
+  "systems/shop": {
+    "name": "商店街・ノット",
+    "category": "life",
+    "summary": "回復薬などの消耗品を買い、素材を売れる。ノットはプレイヤー同士で受け渡しできる。",
+    "specification": "",
+    "usage": "",
+    "notes": "",
+    "images": [],
+    "status": "draft",
+    "order": 120
+  },
+  "systems/fishing": {
+    "name": "釣り",
+    "category": "life",
+    "summary": "釣り堀で、糸の張りを保つミニゲーム。魚図鑑、章ごとに増える魚、釣り大会。釣った魚は売る・料理の材料・厳選素材との交換に使える。",
+    "specification": "",
+    "usage": "",
+    "notes": "",
+    "images": [],
+    "status": "draft",
+    "order": 130
+  },
+  "systems/casino": {
+    "name": "カジノ（遊戯館ラッキーノット）",
+    "category": "life",
+    "summary": "3日目に開く。ルーレット、ハイ＆ロー、地下遊技場（パチンコ・スロット）。チップはゲーム内通貨だけで買え、1日の上限がある。",
+    "specification": "",
+    "usage": "",
+    "notes": "",
+    "images": [],
+    "status": "draft",
+    "order": 140
+  },
+  "systems/restaurant": {
+    "name": "料理屋",
+    "category": "life",
+    "summary": "共同事業で開く。料理を食べると20分のあいだ強くなる。",
+    "specification": "",
+    "usage": "",
+    "notes": "",
+    "images": [],
+    "status": "draft",
+    "order": 150
+  },
+  "systems/connection": {
+    "name": "コネクション量と大結晶の輝き",
+    "category": "other",
+    "summary": "パーティでの討伐・蘇生・取引・寄付・釣りなど、みんなの行動でサーバー全体の「コネクション量（CP）」がたまる。",
+    "specification": "CPは戦闘・生産・商売・交流・娯楽・街・物語の7分野。たまると大結晶の輝きの段階が上がり、全員に効果が出る。",
+    "usage": "交流の仕組み：結び札（ありがとうを贈る）、今日の相棒、はじめましてボーナス、先導者（途中参加の人と組む）",
+    "notes": "",
+    "images": [],
+    "status": "draft",
+    "order": 160
+  },
+  "systems/records": {
+    "name": "称号・決闘・古代記録",
+    "category": "other",
+    "summary": "称号（隠し称号・限定称号もある）、1対1の決闘、塔で見つかる古代記録を集める記録帳。",
+    "specification": "",
+    "usage": "",
+    "notes": "",
+    "images": [],
+    "status": "draft",
+    "order": 170
+  },
+
+  "siteContentDrafts/privacy": {
+    "body": "AMEMARU: LOST CONNECTION 公式サイト（以下「このサイト」）の運営（以下「運営」）は、このサイトで取り扱う個人情報を、次のとおり取り扱います。\n\n## 1. 集める情報\n\nお問い合わせフォームで、次の情報を送っていただきます。\n\n- Minecraft のプレイヤー名（ID）\n- お問い合わせの内容\n- 発生日時、発生場所・階層、関係するプレイヤー名（入力された場合）\n- スクリーンショット（添付された場合）\n- Discord のユーザー名（返信先として入力された場合）\n\nこのサイトでは、アクセス解析のための情報は集めていません。\n\n## 2. 使う目的\n\n- お問い合わせへの対応と返信\n- 不具合の調査と修正\n- ルール違反の確認と対応\n\nこの目的のほかには使いません。\n\n## 3. 保存する場所と、見られる人\n\nお問い合わせの内容は、Google の Firebase（Cloud Firestore・Cloud Storage）に保存します。内容を見られるのは、運営の管理者だけです。\n\n## 4. 第三者への提供\n\n法令にもとづく場合を除き、本人の同意なく第三者に渡しません。\n\n## 5. 保存する期間\n\nお問い合わせへの対応が終わり、不要になったものから削除します。\n\n## 6. スパム対策（reCAPTCHA）\n\nお問い合わせのページでは、いたずらの送信を防ぐため、Google の reCAPTCHA Enterprise を使います。reCAPTCHA には Google の[プライバシーポリシー](https://policies.google.com/privacy)と[利用規約](https://policies.google.com/terms)が適用されます。\n\n## 7. 端末への保存\n\n攻略情報のページで開いたヒントの状態を、お使いのブラウザに保存します。この情報は運営には送られません。\n\n## 8. 開示・訂正・削除のご依頼\n\nご自身が送った情報の確認・訂正・削除をご希望の場合は、お問い合わせフォーム（カテゴリー「その他」）か Discord で運営にご連絡ください。\n\n## 9. このポリシーの変更\n\n内容を変更したときは、このページでお知らせします。"
+  },
+
+  "siteContent/schedule": {
+    "day1Date": "2026-12-24",
+    "floorReleaseTime": "18:00",
+    "nightEventTime": "21:00",
+    "finalBattleTime": "20:30",
+    "epilogueDays": 3,
+    "timezone": "Asia/Tokyo"
+  }
+}

@@ -27,7 +27,7 @@ export const BANNED_WORDS = [
   { word: '最終断絶', until: '17日目' },
 ];
 
-const DEFAULT_TARGETS = ['src', 'public', 'index.html', 'seed/public'];
+const DEFAULT_TARGETS = ['src', 'public', 'index.html', 'seed/production/drafts.json'];
 const TEXT_EXTENSIONS = new Set(['.ts', '.tsx', '.js', '.jsx', '.mjs', '.css', '.html', '.json', '.md', '.txt', '.svg']);
 const SKIP_DIRS = new Set(['node_modules', 'dist', '.git']);
 
