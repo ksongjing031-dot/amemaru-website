@@ -1,0 +1,32 @@
+rules_version = '2';
+
+// Storage のセキュリティルール
+// - public/：サイトに載せる画像。全員が読める。アップロードは管理者だけ（画像・10MBまで）。
+// - inquiries/：問い合わせの添付。読めるのは管理者だけ（作成はフェーズ3で許可する）。
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isAdmin() {
+      return request.auth != null
+        && firestore.exists(/databases/(default)/documents/admins/$(request.auth.uid));
+    }
+
+    // SVG はスクリプトを含められるので受け付けない
+    function isImage() {
+      return request.resource.contentType.matches('image/(png|jpeg|webp|gif)');
+    }
+
+    match /public/{allPaths=**} {
+      allow read: if true;
+      allow create, update: if isAdmin() && isImage() && request.resource.size <= 10 * 1024 * 1024;
+      allow delete: if isAdmin();
+    }
+
+    match /inquiries/{inquiryId}/{fileName} {
+      allow create: if false;
+      allow read, delete: if isAdmin();
+    }
+
+    // ここに書いていない場所は、誰も読み書きできない
+  }
+}

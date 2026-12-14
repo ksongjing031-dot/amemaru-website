@@ -1,0 +1,132 @@
+rules_version = '2';
+
+// Firestore のセキュリティルール
+// - 公開するデータは、公開状態のものだけを全員が読める。書き込みは管理者だけ。
+// - 未解放の階層・ボス・ギミックは、解放日時を過ぎるまでデータそのものを読めない。
+// - 問い合わせは、一般の人は作成だけできる（フェーズ3で入力の検証を足す）。
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- 共通の関数 ----------
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // admins/{uid} に登録されている人が管理者
+    function isAdmin() {
+      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    // 一覧型のコンテンツ：status が published のものだけ公開
+    function isPublished() {
+      return resource.data.status == 'published';
+    }
+
+    // 階層・ボス・ギミック：告知済み かつ 公開日時（releaseAt）を過ぎたものだけ公開
+    function isReleased() {
+      return resource.data.announced == true && resource.data.releaseAt <= request.time;
+    }
+
+    // ---------- 管理者 ----------
+
+    match /admins/{uid} {
+      // 自分が管理者かどうかの確認だけ（他人の登録は読めない）
+      allow read: if signedIn() && request.auth.uid == uid;
+      // 登録は Firebase コンソールから手動で行う
+      allow write: if false;
+    }
+
+    // ---------- お知らせ ----------
+
+    match /news/{newsId} {
+      // 公開日時を未来に予約したものは、その日時になるまで読めない
+      allow read: if isAdmin() || (isPublished() && resource.data.publishAt <= request.time);
+      allow write: if isAdmin();
+    }
+
+    // ---------- status で公開・非公開を切り替えるコンテンツ ----------
+
+    match /ruleSections/{sectionId} {
+      allow read: if isAdmin() || isPublished();
+      allow write: if isAdmin();
+    }
+
+    match /systems/{slug} {
+      allow read: if isAdmin() || isPublished();
+      allow write: if isAdmin();
+    }
+
+    match /faqs/{faqId} {
+      allow read: if isAdmin() || isPublished();
+      allow write: if isAdmin();
+    }
+
+    match /modpackVersions/{versionId} {
+      allow read: if isAdmin() || isPublished();
+      allow write: if isAdmin();
+    }
+
+    match /jobs/{slug} {
+      allow read: if isAdmin() || isPublished();
+      allow write: if isAdmin();
+
+      match /skills/{skillId} {
+        allow read: if isAdmin() || isPublished();
+        allow write: if isAdmin();
+      }
+
+      match /craftables/{itemId} {
+        allow read: if isAdmin() || isPublished();
+        allow write: if isAdmin();
+      }
+    }
+
+    // ---------- 1ページ1ドキュメントの内容 ----------
+
+    // 公開版：全員が読める
+    match /siteContent/{name} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // 下書き：管理者だけ
+    match /siteContentDrafts/{name} {
+      allow read, write: if isAdmin();
+    }
+
+    // ---------- 階層・ボス・ギミック ----------
+
+    // 番号・予定日・告知用の名前：告知済みのものだけ読める
+    match /floors/{floorNumber} {
+      allow read: if isAdmin() || resource.data.announced == true;
+      allow write: if isAdmin();
+    }
+
+    // 詳細：解放日時を過ぎるまで読めない
+    match /floorDetails/{floorNumber} {
+      allow read: if isAdmin() || isReleased();
+      allow write: if isAdmin();
+    }
+
+    match /bosses/{bossId} {
+      allow read: if isAdmin() || isReleased();
+      allow write: if isAdmin();
+    }
+
+    match /gimmicks/{gimmickId} {
+      allow read: if isAdmin() || isReleased();
+      allow write: if isAdmin();
+    }
+
+    // ---------- 問い合わせ ----------
+
+    match /inquiries/{inquiryId} {
+      // フェーズ3で、入力の検証つきの作成を許可する
+      allow create: if false;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // ここに書いていないコレクションは、誰も読み書きできない
+  }
+}

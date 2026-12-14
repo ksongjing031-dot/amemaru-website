@@ -1,0 +1,79 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: min(78vh, 720px);
+  overflow: hidden;
+  border-bottom: 1px solid var(--color-border);
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 100%, rgb(90 184 255 / 0.22), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 30% 85%, rgb(143 211 255 / 0.12), transparent 70%),
+    linear-gradient(180deg, #05080e 0%, #0b1220 55%, #0e1726 100%);
+}
+
+/* 文字を読みやすくするため、中央の後ろだけ少し暗くする */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(ellipse 42% 38% at 50% 48%, rgb(5 8 14 / 0.75), transparent 75%);
+  pointer-events: none;
+}
+
+.heroInner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-6);
+  padding-block: var(--space-8) var(--space-7);
+  text-align: center;
+}
+
+.actions {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  width: 100%;
+}
+
+.mainAction {
+  min-height: 56px;
+  padding-inline: var(--space-6);
+  font-size: var(--text-lg);
+  letter-spacing: 0.06em;
+}
+
+.subActions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  width: 100%;
+  max-width: 28rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.subAction {
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+  padding-inline: var(--space-2);
+  background: rgb(18 26 38 / 0.75);
+}
+
+.subEn {
+  font-family: var(--font-pixel);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+}
+
+.subJa {
+  font-size: var(--text-xs);
+  font-weight: 400;
+  color: var(--color-text-sub);
+}

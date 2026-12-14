@@ -1,0 +1,21 @@
+.box {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: var(--space-6) var(--space-5);
+  border: 1px solid rgb(255 143 143 / 0.4);
+  border-radius: var(--radius-md);
+  background: rgb(255 143 143 / 0.06);
+  text-align: center;
+}
+
+.title {
+  font-weight: 700;
+  color: var(--color-danger);
+}
+
+.message {
+  max-width: 32rem;
+  color: var(--color-text-sub);
+  font-size: var(--text-sm);
+}
