@@ -40,7 +40,7 @@ jobs:
           SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
         run: echo "FIREBASE_PROJECT_ID=$(printf '%s' "$SERVICE_ACCOUNT" | jq -r .project_id)" >> "$GITHUB_ENV"
 
-      - uses: FirebaseExtended/action-hosting-deploy@v0
+      - uses: FirebaseExtended/action-hosting-deploy@v0.11.0
         if: env.HAS_SERVICE_ACCOUNT == 'true'
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
