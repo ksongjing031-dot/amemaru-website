@@ -55,6 +55,7 @@ for (const [width, label] of [
         await page.goto(path);
         await page.waitForLoadState('networkidle');
         await expect(page.locator('main')).toBeVisible();
+        expect(errors, `${path} でエラーが出ています`).toEqual([]);
         await expect(page.getByText('読み込めませんでした')).toHaveCount(0);
         await expect(page.getByText('見えてはいけない')).toHaveCount(0);
         await expectNoHorizontalOverflow(page);

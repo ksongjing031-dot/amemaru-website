@@ -45,7 +45,7 @@ export function collectErrors(page: Page): string[] {
   const errors: string[] = [];
   page.on('console', (message) => {
     if (message.type() !== 'error') return;
-    const text = message.text();
+    const text = [message.text(), message.location().url].filter(Boolean).join(' @ ');
     // Emulator を使っているという Firebase の注意書きは、エラーではない
     if (text.includes('emulator')) return;
     // 未公開・未解放のデータを Security Rules が断った（403）のは、期待どおりの動き

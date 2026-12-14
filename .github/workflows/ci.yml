@@ -56,6 +56,9 @@ jobs:
   e2e:
     name: 画面を通しで試す（E2E）
     runs-on: ubuntu-latest
+    permissions:
+      # スクリーンショットを e2e-screenshots ブランチに置くため
+      contents: write
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -81,6 +84,24 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Emulator とダミーデータで、公開ページ・お問い合わせ・管理画面を試す
         run: npm run e2e
+      - name: 失敗したときの画面の内容を表示する
+        if: failure()
+        run: find test-results -name error-context.md -print -exec cat {} \; || true
+      - name: スクリーンショットを e2e-screenshots ブランチに置く（確認用。毎回上書き）
+        if: always() && github.event_name == 'push'
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/shots"
+          find test-results -name '*.png' -exec cp --parents {} "$RUNNER_TEMP/shots/" \;
+          cd "$RUNNER_TEMP/shots"
+          echo "E2E のスクリーンショット（${GITHUB_REF_NAME} の ${GITHUB_SHA::7}）。CI が毎回上書きします。" > README.md
+          git init -q -b e2e-screenshots
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "E2E のスクリーンショット（${GITHUB_REF_NAME} ${GITHUB_SHA::7}）"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" e2e-screenshots
       - name: 結果とスクリーンショットを残す（7日間）
         if: always()
         uses: actions/upload-artifact@v7

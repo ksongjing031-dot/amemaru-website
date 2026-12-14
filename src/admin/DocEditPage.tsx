@@ -68,10 +68,8 @@ export default function DocEditPage() {
       }
       await saveDoc(path, data, { isNew });
       await afterSave(collectionPath, path, data);
-      if (isNew) {
-        navigate(`/admin/d/${path}`, { replace: true, state: { saved: true } });
-        return;
-      }
+      // 新しく作ったら編集の画面に移る（同じ画面が使い回されるときも、作り直されるときも「保存しました」を出す）
+      if (isNew) navigate(`/admin/d/${path}`, { replace: true, state: { saved: true } });
       setMessage('保存しました。');
     } catch (e) {
       setErrors([`保存できませんでした：${e instanceof Error ? e.message : String(e)}`]);
