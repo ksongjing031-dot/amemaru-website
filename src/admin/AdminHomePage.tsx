@@ -7,6 +7,7 @@ const GROUPS = [
     title: 'よく使うもの',
     items: [
       { to: '/admin/floors', label: '階層の解放', note: '未解放・解放予定・解放済みの切り替え、今すぐ解放、日時の予約' },
+      { to: '/admin/inquiries', label: '問い合わせ', note: '届いた内容の確認、対応状況・メモ' },
       { to: '/admin/c/news', label: 'お知らせ', note: '作成・予約・ピン留め' },
       { to: '/admin/c/modpackVersions', label: 'MODパック', note: '新しい版の登録・最新版の切り替え' },
       { to: '/admin/site/schedule', label: '日程設定', note: '1日目の日付・解放時刻' },
@@ -21,6 +22,7 @@ const GROUPS = [
       { to: '/admin/c/ruleSections', label: 'ルールの章', note: '章の追加・編集・並び替え' },
       { to: '/admin/site/penalties', label: 'ペナルティ', note: 'ルールのページの表' },
       { to: '/admin/site/privacy', label: 'プライバシーポリシー', note: '' },
+      { to: '/admin/site/contact', label: 'お問い合わせのページ', note: '案内文・返信先の説明・発生場所の選択肢' },
       { to: '/admin/site/site', label: 'サイト全体', note: 'フッターの外部リンク・コピーライト' },
     ],
   },

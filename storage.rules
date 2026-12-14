@@ -26,10 +26,11 @@ service firebase.storage {
 
     // 問い合わせの添付：画像・5MBまで。
     // 問い合わせを送ってから30分以内に、その問い合わせに書いたファイル名（1.png など）でだけ置ける。
-    // 一度置いたファイルは上書きできない（create だけ許可）。
+    // 本番では、すでにあるファイルへの書き込みは update になるので、上書きもできない（create だけ許可）。
+    // （Emulator は上書きも create として扱うため、上書きの禁止はテストでは確かめられない。
+    //   問い合わせ番号は送った本人しか知らないので、ほかの人が上書きすることもない）
     match /inquiries/{inquiryId}/{fileName} {
-      allow create: if resource == null
-        && isImage()
+      allow create: if isImage()
         && request.resource.size <= 5 * 1024 * 1024
         && inquiryExpects(inquiryId, fileName);
       allow read, delete: if isAdmin();

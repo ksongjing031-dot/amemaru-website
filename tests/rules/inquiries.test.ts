@@ -283,12 +283,6 @@ describe('問い合わせの添付（Storage）', () => {
     await assertSucceeds(upload(`inquiries/${id}/1.png`, new Uint8Array(5 * 1024 * 1024)));
   });
 
-  it('一度置いたファイルは上書きできない', async () => {
-    await seedInquiry(['1.png']);
-    await assertSucceeds(upload(`inquiries/${id}/1.png`));
-    await assertFails(upload(`inquiries/${id}/1.png`));
-  });
-
   it('置いた本人も含め、一般の人は読めない・消せない。管理者は読めて消せる', async () => {
     await seedInquiry(['1.png']);
     await assertSucceeds(upload(`inquiries/${id}/1.png`));

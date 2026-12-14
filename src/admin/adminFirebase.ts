@@ -22,7 +22,7 @@ import {
   writeBatch,
   type DocumentData,
 } from 'firebase/firestore/lite';
-import { getDownloadURL, ref, uploadBytes } from 'firebase/storage';
+import { deleteObject, getDownloadURL, ref, uploadBytes } from 'firebase/storage';
 import { fromFirestore } from '../data/firestoreSource';
 import { startAppCheck } from '../lib/appCheck';
 import { useEmulators } from '../lib/config';
@@ -130,4 +130,33 @@ export async function uploadPublicImage(file: File, folder: string): Promise<str
     cacheControl: 'public, max-age=31536000, immutable',
   });
   return getDownloadURL(objectRef);
+}
+
+// ---------- 問い合わせの添付 ----------
+
+/** 添付画像の表示用URL（なければ null） */
+export async function inquiryAttachmentUrl(inquiryId: string, name: string): Promise<string | null> {
+  startAppCheck();
+  try {
+    return await getDownloadURL(ref(getAppStorage(), `inquiries/${inquiryId}/${name}`));
+  } catch (error) {
+    if ((error as { code?: string } | null)?.code === 'storage/object-not-found') return null;
+    throw error;
+  }
+}
+
+/** 問い合わせを、添付画像ごと消す */
+export async function removeInquiry(inquiryId: string, attachmentNames: string[]) {
+  startAppCheck();
+  await Promise.all(
+    attachmentNames.map(async (name) => {
+      try {
+        await deleteObject(ref(getAppStorage(), `inquiries/${inquiryId}/${name}`));
+      } catch (error) {
+        // 届いていなかった画像は、消すものがないので気にしない
+        if ((error as { code?: string } | null)?.code !== 'storage/object-not-found') throw error;
+      }
+    }),
+  );
+  await removeDoc(`inquiries/${inquiryId}`);
 }
