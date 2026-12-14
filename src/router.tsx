@@ -52,6 +52,11 @@ export const routes: RouteObject[] = [
     children: [
       { index: true, ...page(() => import('./admin/AdminHomePage')) },
       { path: 'login', ...page(() => import('./admin/AdminLoginPage')) },
+      { path: 'floors', ...page(() => import('./admin/FloorsPage')) },
+      { path: 'site/:name', ...page(() => import('./admin/SiteContentPage')) },
+      { path: 'c/*', ...page(() => import('./admin/CollectionPage')) },
+      { path: 'd/*', ...page(() => import('./admin/DocEditPage')) },
+      { path: 'new/*', ...page(() => import('./admin/DocEditPage')) },
       { path: '*', ...page(() => import('./pages/NotFoundPage')) },
     ],
   },
