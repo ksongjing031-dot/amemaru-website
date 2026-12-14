@@ -1,4 +1,4 @@
-import { useEffect, useRef, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useRef, type FormEvent, type MouseEvent, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import {
   BUG_FREQUENCIES,
@@ -116,8 +116,20 @@ export function ContactForm({
 
   // 誤りがあったら、誤りのまとめに移動する（読み上げにも伝わる）
   useEffect(() => {
-    if (attempt > 0) summaryRef.current?.focus();
+    if (attempt === 0 || !summaryRef.current) return;
+    summaryRef.current.focus({ preventScroll: true });
+    summaryRef.current.scrollIntoView({ block: 'start' });
   }, [attempt]);
+
+  /** 誤りのまとめのリンク：その欄に移動して、入力できる状態にする */
+  const jumpTo = (event: MouseEvent<HTMLAnchorElement>, key: string) => {
+    const field = document.getElementById(`field-${key}`);
+    if (!field) return;
+    event.preventDefault();
+    const control = field.querySelector<HTMLElement>('input:not([type=hidden]), textarea, select');
+    control?.focus({ preventScroll: true });
+    field.scrollIntoView({ block: 'start' });
+  };
 
   const text = (key: keyof InquiryForm) => ({
     id: `contact-${key}`,
@@ -143,7 +155,9 @@ export function ContactForm({
           <ul>
             {errorEntries.map(([key, message]) => (
               <li key={key}>
-                <a href={`#field-${key}`}>{message}</a>
+                <a href={`#field-${key}`} onClick={(event) => jumpTo(event, key)}>
+                  {message}
+                </a>
               </li>
             ))}
           </ul>

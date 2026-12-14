@@ -48,8 +48,7 @@ export default function ContactCompletePage() {
                   <CopyButton text={result.id} label="番号をコピー" />
                 </div>
                 <p>
-                  この番号は、運営とのやり取りや、同じ件について追加で連絡するときに使います。
-                  スクリーンショットを撮るなどして、控えておいてください。
+                  この番号は、運営とのやり取りや、同じ件について追加で連絡するときに使います。スクリーンショットを撮るなどして、控えておいてください。
                 </p>
                 <p className={styles.help}>
                   送った内容は、あとから見直すことができません（運営だけが読めます）。
@@ -57,8 +56,8 @@ export default function ContactCompletePage() {
               </div>
               {result.failedUploads > 0 && (
                 <p className={styles.notice} role="alert">
-                  画像のうち {result.failedUploads} 枚を送れませんでした。お問い合わせ自体は受け付けています。
-                  画像が必要なときは、お問い合わせ番号を本文に書いて、もう一度お問い合わせください。
+                  画像のうち {result.failedUploads}{' '}
+                  枚を送れませんでした。お問い合わせ自体は受け付けています。画像が必要なときは、お問い合わせ番号を本文に書いて、もう一度お問い合わせください。
                 </p>
               )}
             </>
@@ -69,7 +68,7 @@ export default function ContactCompletePage() {
           )}
           <div className={styles.actions}>
             <Link to="/" className="button">
-              HOME へ
+              HOME に戻る
             </Link>
             <Link to="/contact" className="button">
               別のお問い合わせをする
