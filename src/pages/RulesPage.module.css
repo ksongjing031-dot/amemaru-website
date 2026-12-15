@@ -28,7 +28,7 @@
 .ruleNumber {
   font-family: var(--font-pixel);
   font-size: var(--text-sm);
-  color: var(--color-gold);
+  color: var(--color-accent);
 }
 
 .stack {

@@ -4,7 +4,7 @@
  * ダミーデータ（seed/dummy/data.json）では、見せてはいけないデータに「見えてはいけない」と書いてある。
  */
 import { expect, test } from '@playwright/test';
-import { collectErrors, expectNoHorizontalOverflow, snap } from './helpers';
+import { collectErrors, expectAccessible, expectNoHorizontalOverflow, snap } from './helpers';
 
 const PAGES: Array<[path: string, name: string]> = [
   ['/', 'HOME'],
@@ -33,7 +33,7 @@ for (const [width, label] of [
   [1280, 'PC'],
   [375, 'スマートフォン'],
 ] as const) {
-  test(`公開ページ（${label}）：エラーなく表示され、見せてはいけないデータは通信にも出ない`, async ({ page }) => {
+  test(`公開ページ（${label}）：エラーなく表示され、見せてはいけないデータは通信にも出ない。アクセシビリティの問題がない`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     const errors = collectErrors(page);
     const leaks: string[] = [];
@@ -59,6 +59,7 @@ for (const [width, label] of [
         await expect(page.getByText('読み込めませんでした')).toHaveCount(0);
         await expect(page.getByText('見えてはいけない')).toHaveCount(0);
         await expectNoHorizontalOverflow(page);
+        await expectAccessible(page, `${label} ${path}`);
         await snap(page, `${label} ${name}（${path}）`);
       });
     }

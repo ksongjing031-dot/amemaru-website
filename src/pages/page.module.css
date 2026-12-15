@@ -23,8 +23,8 @@
   flex: none;
   width: 10px;
   height: 10px;
-  border: 1px solid var(--color-gold);
-  background: rgb(201 163 90 / 0.25);
+  border: 1px solid var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 25%, transparent);
   transform: rotate(45deg);
 }
 

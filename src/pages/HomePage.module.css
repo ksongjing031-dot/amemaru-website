@@ -6,10 +6,11 @@
   min-height: min(78vh, 720px);
   overflow: hidden;
   border-bottom: 1px solid var(--color-border);
+  color: var(--hero-text);
   background:
-    radial-gradient(ellipse 70% 60% at 50% 100%, rgb(90 184 255 / 0.22), transparent 70%),
-    radial-gradient(ellipse 50% 40% at 30% 85%, rgb(143 211 255 / 0.12), transparent 70%),
-    linear-gradient(180deg, #05080e 0%, #0b1220 55%, #0e1726 100%);
+    radial-gradient(ellipse 70% 60% at 50% 100%, color-mix(in srgb, var(--hero-haze) 22%, transparent), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 30% 85%, color-mix(in srgb, var(--hero-crystal) 12%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--hero-sky-top) 0%, var(--hero-sky-middle) 55%, var(--hero-sky-bottom) 100%);
 }
 
 /* 文字を読みやすくするため、中央の後ろだけ少し暗くする */
@@ -18,7 +19,7 @@
   position: absolute;
   inset: 0;
   z-index: 0;
-  background: radial-gradient(ellipse 42% 38% at 50% 48%, rgb(5 8 14 / 0.75), transparent 75%);
+  background: radial-gradient(ellipse 42% 38% at 50% 48%, var(--hero-shade), transparent 75%);
   pointer-events: none;
 }
 
@@ -62,7 +63,7 @@
   gap: 0;
   width: 100%;
   padding-inline: var(--space-2);
-  background: rgb(18 26 38 / 0.75);
+  background: var(--hero-panel);
 }
 
 .subEn {
@@ -84,7 +85,7 @@
   font-size: clamp(1.125rem, 4.5vw, 1.625rem);
   font-weight: 700;
   letter-spacing: 0.08em;
-  text-shadow: 0 2px 12px rgb(0 0 0 / 0.8);
+  text-shadow: var(--hero-text-shadow);
 }
 
 .version {
@@ -94,7 +95,7 @@
 }
 
 .version strong {
-  color: var(--color-blue-pale);
+  color: var(--color-secondary);
 }
 
 /* 緊急のお知らせ */
@@ -105,9 +106,9 @@
   gap: var(--space-3);
   margin-top: var(--space-5);
   padding: var(--space-3) var(--space-4);
-  border: 1px solid rgb(255 143 143 / 0.6);
+  border: 1px solid color-mix(in srgb, var(--color-danger) 60%, transparent);
   border-radius: var(--radius-md);
-  background: rgb(255 143 143 / 0.08);
+  background: color-mix(in srgb, var(--color-danger) 8%, transparent);
 }
 
 .urgentList {
@@ -143,16 +144,16 @@
 .featureMark {
   width: 28px;
   height: 28px;
-  border: 1px solid var(--color-gold);
-  background: radial-gradient(circle, rgb(90 184 255 / 0.6) 0 30%, transparent 32%), rgb(201 163 90 / 0.12);
+  border: 1px solid var(--color-accent);
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-highlight) 60%, transparent) 0 30%, transparent 32%), color-mix(in srgb, var(--color-accent) 12%, transparent);
   transform: rotate(45deg);
   margin: var(--space-1);
 }
 
 .intro {
   padding: var(--space-4);
-  border-left: 3px solid var(--color-gold);
-  background: rgb(201 163 90 / 0.05);
+  border-left: 3px solid var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 5%, transparent);
 }
 
 .story {
@@ -174,7 +175,7 @@
 
 .subTitle {
   font-size: var(--text-lg);
-  color: var(--color-gold-strong);
+  color: var(--color-accent-strong);
 }
 
 .glossary {
@@ -192,7 +193,7 @@
 
 .glossary dt {
   font-weight: 700;
-  color: var(--color-blue-pale);
+  color: var(--color-secondary);
 }
 
 .glossary dd {

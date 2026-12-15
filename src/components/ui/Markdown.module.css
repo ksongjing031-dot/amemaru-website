@@ -30,13 +30,13 @@
 }
 
 .prose li::marker {
-  color: var(--color-gold);
+  color: var(--color-accent);
 }
 
 .prose blockquote {
   padding: var(--space-3) var(--space-4);
-  border-left: 3px solid var(--color-magic);
-  background: rgb(90 184 255 / 0.06);
+  border-left: 3px solid var(--color-highlight);
+  background: color-mix(in srgb, var(--color-highlight) 6%, transparent);
   color: var(--color-text-sub);
 }
 
@@ -92,5 +92,5 @@
 }
 
 .prose strong {
-  color: var(--color-gold-strong);
+  color: var(--color-accent-strong);
 }

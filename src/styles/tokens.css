@@ -1,26 +1,110 @@
 /*
  * デザイントークン
  * 色・文字・余白はここだけで決め、各部品は var(--…) で参照する。
+ * 色は「役割」の名前にしてある（例：--color-accent は差し色）。配色を変えるときは、ここの値だけを変える。
+ * 半透明の色は、部品の側で color-mix() を使って、ここの色から作る。
+ *
+ * 配色：明るい背景に濃紺の文字、差し色は青（2026-12-15 に「案A」に決定）。
+ * 文字と背景の組み合わせは、どれも WCAG AA（4.5:1 以上。入力欄の枠は 3:1 以上）を満たす値にしてある。
+ * 色を変えたら、E2E テストのアクセシビリティの検査（axe）でコントラストを確かめる。
  */
 :root {
-  /* 色 */
-  --color-bg: #0b0f17;
-  --color-bg-deep: #070a10;
-  --color-surface: #121a26;
-  --color-surface-raised: #182233;
-  --color-border: #2a3444;
-  --color-border-strong: #3a475c;
-  --color-text: #e6e9ef;
-  --color-text-sub: #9aa4b2;
-  --color-gold: #c9a35a;
-  --color-gold-strong: #e0bd73;
-  --color-blue-pale: #8fd3ff;
-  --color-magic: #5ab8ff;
-  --color-danger: #ff8f8f;
-  --color-warning: #f2c46d;
-  --color-on-gold: #0b0f17;
+  /* ブラウザ標準の部品（ラジオボタン・日付の入力・スクロールバー）も明るい色で描く */
+  color-scheme: light;
 
-  /* 文字 */
+  /* ---- 色：背景・面 ---- */
+  /* ページの背景 */
+  --color-bg: #f3f5f8;
+  /* くぼんだ所（表の見出し・画像の下地など） */
+  --color-bg-deep: #e7ebf0;
+  /* 入力欄の背景 */
+  --color-input: #ffffff;
+  /* カード */
+  --color-surface: #ffffff;
+  /* カードの中の一段上の所・触れたとき */
+  --color-surface-raised: #edf1f6;
+  /* ヘッダー（後ろが少し透ける） */
+  --color-header: color-mix(in srgb, #ffffff 92%, transparent);
+  --color-border: #d6dce4;
+  --color-border-strong: #808b9a;
+
+  /* ---- 色：文字 ---- */
+  --color-text: #1b2533;
+  --color-text-sub: #4c5869;
+  --color-placeholder: #6a7584;
+
+  /* ---- 色：差し色 ---- */
+  /* ボタン・印 */
+  --color-accent: #2a64c5;
+  /* 差し色で書く文字・見出しの飾り */
+  --color-accent-strong: #1d4f9f;
+  /* 差し色の上に書く文字 */
+  --color-on-accent: #ffffff;
+  /* 二つ目の差し色（英字の飾り・小さな見出し） */
+  --color-secondary: #14708f;
+  /* リンク */
+  --color-link: #1d5bbf;
+  /* 光・フォーカスの枠・強調の線 */
+  --color-highlight: #2f7ae5;
+
+  /* ---- 色：状態 ---- */
+  --color-danger: #c0312f;
+  --color-warning: #8f5d00;
+  --color-success: #2b7a3a;
+
+  /* ---- 光・影 ---- */
+  --glow-highlight:
+    0 0 0 1px color-mix(in srgb, var(--color-highlight) 35%, transparent),
+    0 0 18px color-mix(in srgb, var(--color-highlight) 25%, transparent);
+  --glow-accent:
+    0 0 0 1px color-mix(in srgb, var(--color-accent) 50%, transparent),
+    0 0 16px color-mix(in srgb, var(--color-accent) 25%, transparent);
+  /* 文字のまわりの光（英字の飾りなど）。明るい配色では none にする */
+  --glow-text: none;
+  --glow-text-accent: none;
+  --shadow-card: 0 1px 3px rgb(16 24 40 / 0.08), 0 6px 16px rgb(16 24 40 / 0.06);
+  /* ロゴ（文字のグラデーションと、結晶の菱形） */
+  --logo-fill: linear-gradient(180deg, #2a4a7f 0%, #13233f 100%);
+  --logo-mark: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--color-highlight) 25%, white) 0%,
+    var(--color-highlight) 45%,
+    color-mix(in srgb, var(--color-highlight) 45%, black) 100%
+  );
+  --logo-mark-glow: none;
+  /* 「準備中」などの印のまわりの光 */
+  --glow-mark: none;
+  /* ページの背景の、上からの淡い光 */
+  --page-glow: radial-gradient(
+    ellipse 80% 50% at 50% -10%,
+    color-mix(in srgb, var(--color-highlight) 8%, transparent),
+    transparent 60%
+  );
+
+  /* ---- HOME のメインビジュアル（キービジュアルができるまでの仮の絵） ---- */
+  --hero-sky-top: #c9ddf3;
+  --hero-sky-middle: #e0ecf9;
+  --hero-sky-bottom: #f2f6fb;
+  /* 地平線のあたりの光 */
+  --hero-haze: #7fb3e6;
+  /* 文字の後ろを少し暗く（明るく）して読みやすくする */
+  --hero-shade: color-mix(in srgb, #ffffff 72%, transparent);
+  --hero-text: var(--color-text);
+  --hero-text-shadow: 0 1px 10px rgb(255 255 255 / 0.9);
+  /* メインビジュアルの上のボタンの下地 */
+  --hero-panel: color-mix(in srgb, #ffffff 88%, transparent);
+  --hero-star: #ffffff;
+  --hero-beam: #6aa6e6;
+  --hero-far: #b0c4dc;
+  --hero-tower-dark: #869dba;
+  --hero-tower-light: #a5b9d0;
+  --hero-tower-edge: #758ba6;
+  --hero-window: #2f7ae5;
+  --hero-crystal: #4f9be6;
+  --hero-crystal-light: #eef6ff;
+  --hero-ground: #bccbdd;
+
+  /* ---- 文字 ---- */
   --font-sans: 'Noto Sans JP', 'Noto Sans CJK JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI',
     'Yu Gothic', Meiryo, system-ui, sans-serif;
   --font-serif: 'Noto Serif JP', 'Noto Serif CJK JP', 'Hiragino Mincho ProN', 'Yu Mincho', YuMincho, 'BIZ UDPMincho',
@@ -36,7 +120,7 @@
   --leading-body: 1.8;
   --leading-tight: 1.35;
 
-  /* 余白 */
+  /* ---- 余白 ---- */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -46,19 +130,16 @@
   --space-7: 3rem;
   --space-8: 4rem;
 
-  /* 形・光 */
+  /* ---- 形 ---- */
   --radius-sm: 2px;
   --radius-md: 4px;
-  --glow-magic: 0 0 0 1px rgb(90 184 255 / 0.35), 0 0 18px rgb(90 184 255 / 0.25);
-  --glow-gold: 0 0 0 1px rgb(201 163 90 / 0.5), 0 0 16px rgb(201 163 90 / 0.25);
-  --shadow-card: 0 8px 24px rgb(0 0 0 / 0.35);
 
-  /* 配置 */
+  /* ---- 配置 ---- */
   --header-height: 64px;
   --content-width: 1120px;
   --content-padding: var(--space-4);
 
-  /* 動き */
+  /* ---- 動き ---- */
   --duration-fast: 150ms;
   --duration-base: 250ms;
   --easing: cubic-bezier(0.2, 0.7, 0.2, 1);

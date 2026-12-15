@@ -11,9 +11,9 @@
   flex: none;
   display: grid;
   place-items: center;
-  border: 1px solid var(--color-gold);
+  border: 1px solid var(--color-accent);
   background:
-    radial-gradient(circle at 50% 50%, rgb(90 184 255 / 0.25), transparent 70%),
+    radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--color-highlight) 25%, transparent), transparent 70%),
     var(--color-bg-deep);
   transform: rotate(45deg) scale(0.78);
 }
@@ -22,8 +22,8 @@
   transform: rotate(-45deg);
   font-family: var(--font-pixel);
   font-size: 1.4em;
-  color: var(--color-gold-strong);
-  text-shadow: 0 0 8px rgb(201 163 90 / 0.6);
+  color: var(--color-accent-strong);
+  text-shadow: var(--glow-text-accent);
 }
 
 .roles {

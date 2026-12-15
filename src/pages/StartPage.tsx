@@ -1,3 +1,4 @@
+import { TableScroll } from '../components/ui/TableScroll';
 import { Link } from 'react-router';
 import common from '../components/ui/common.module.css';
 import { CopyButton } from '../components/ui/CopyButton';
@@ -57,7 +58,7 @@ export default function StartPage() {
             {(s) => (
               <div className={styles.stack}>
                 {s.requirements && s.requirements.length > 0 && (
-                  <div className={common.tableWrap}>
+                  <TableScroll label="必要な環境の表">
                     <table className={`${common.table} ${common.tableWide}`}>
                       <thead>
                         <tr>
@@ -76,7 +77,7 @@ export default function StartPage() {
                         ))}
                       </tbody>
                     </table>
-                  </div>
+                  </TableScroll>
                 )}
                 {(s.recommendedRamGb || s.minimumRamGb) && (
                   <p className={styles.ram}>
