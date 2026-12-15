@@ -19,6 +19,13 @@ export function StatusBadge({ data, now }: { data: Record<string, unknown>; now:
     if (at && at.getTime() > now) return <span className={`${styles.status} ${styles.statusScheduled}`}>予約（{formatDateTime(at)}）</span>;
     return <span className={`${styles.status} ${styles.statusPublished}`}>公開</span>;
   }
+  // スキルの「公開を予約」：公開日時を過ぎると、自動で公開される
+  if (data.status === 'scheduled') {
+    const at = data.publishAt instanceof Date ? data.publishAt : null;
+    if (!at) return <span className={`${styles.status} ${styles.statusDraft}`}>予約（日時なし・公開されません）</span>;
+    if (at.getTime() > now) return <span className={`${styles.status} ${styles.statusScheduled}`}>予約（{formatDateTime(at)}）</span>;
+    return <span className={`${styles.status} ${styles.statusPublished}`}>公開（{formatDateTime(at)}から）</span>;
+  }
   return <span className={`${styles.status} ${styles.statusDraft}`}>下書き</span>;
 }
 

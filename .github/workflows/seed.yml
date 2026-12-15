@@ -2,16 +2,21 @@ name: Seed
 
 # 本番の Firestore に初期データを入れる（手動で実行する）。
 # MOD のリポジトリを読み込んで初期データを作り、まだないものだけを入れる。
+# fields を指定すると、すでにあるデータの、その項目だけを書き換える（例：奥義の公開の予約）。
 # 作ったデータにはネタバレが入るので、リポジトリには保存しない（実行結果の報告だけ残す）。
 on:
   workflow_dispatch:
     inputs:
       only:
-        description: '入れる範囲（例：jobs/,floors/。空ならすべて）'
+        description: '入れる範囲（例：jobs/,floors/1。/ で終わるとその下すべて、終わらなければそのデータだけ。空ならすべて）'
+        required: false
+        default: ''
+      fields:
+        description: 'すでにあるデータは、この項目だけ書き換える（例：status,publishAt。ほかの項目はそのまま。空なら書き換えない）'
         required: false
         default: ''
       overwrite:
-        description: 'すでにあるデータも置き換える（管理画面で直した内容が消えます）'
+        description: 'すでにあるデータも置き換える（管理画面で直した内容が消えます。fields とは一緒に使えません）'
         type: boolean
         default: false
       dry_run:
@@ -60,11 +65,13 @@ jobs:
       - name: Firestore に入れる
         env:
           ONLY: ${{ inputs.only }}
+          FIELDS: ${{ inputs.fields }}
           OVERWRITE: ${{ inputs.overwrite }}
           DRY_RUN: ${{ inputs.dry_run }}
         run: |
           FLAGS=""
           [ -n "$ONLY" ] && FLAGS="$FLAGS --only=$ONLY"
+          [ -n "$FIELDS" ] && FLAGS="$FLAGS --fields=$FIELDS"
           [ "$OVERWRITE" = "true" ] && FLAGS="$FLAGS --overwrite"
           [ "$DRY_RUN" = "true" ] && FLAGS="$FLAGS --dry-run"
           node scripts/seed/upload-production.mjs $FLAGS seed/production/out/data.json $(ls seed/production/*.json 2>/dev/null)

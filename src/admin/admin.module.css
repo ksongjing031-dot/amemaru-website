@@ -36,6 +36,32 @@
   font-size: var(--text-sm);
 }
 
+.warningBox {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 64rem;
+  padding: var(--space-3) var(--space-4);
+  border-left: 3px solid var(--color-warning);
+  background: color-mix(in srgb, var(--color-warning) 8%, transparent);
+  font-size: var(--text-sm);
+}
+
+.leakList {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.leakList > li {
+  display: grid;
+  gap: var(--space-1);
+  justify-items: start;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+}
+
 .success {
   padding: var(--space-3) var(--space-4);
   border-left: 3px solid var(--color-success);

@@ -76,3 +76,11 @@ test('公開されたMODパックの最新版へのダウンロードボタン�
   await expect(button).toBeVisible();
   await expect(button).toHaveAttribute('href', /^https:\/\/github\.com\//);
 });
+
+test('奥義：公開日時を過ぎたものは「奥義」と出て、予約中のものは出ない', async ({ page }) => {
+  await page.goto('/jobs/knight');
+  const revealed = page.getByRole('rowheader', { name: /【ダミー】公開日時を過ぎた奥義/ });
+  await expect(revealed).toBeVisible();
+  await expect(revealed).toContainText('奥義・アクティブ');
+  await expect(page.getByRole('rowheader', { name: /予約中の奥義/ })).toHaveCount(0);
+});

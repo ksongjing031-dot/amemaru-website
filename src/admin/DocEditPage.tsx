@@ -54,7 +54,7 @@ export default function DocEditPage() {
 
   const save = async () => {
     setMessage('');
-    const problems = validateFields(def.fields, data);
+    const problems = [...validateFields(def.fields, data), ...(def.validateDoc?.(data) ?? [])];
     if (isNew && def.idMode === 'slug' && !/^[a-z0-9][a-z0-9-]*$/.test(slug)) problems.push('「ID」は英小文字・数字・ハイフンで入れてください。');
     setErrors(problems);
     if (problems.length > 0) return;

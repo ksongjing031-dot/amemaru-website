@@ -7,6 +7,7 @@ const GROUPS = [
     title: 'よく使うもの',
     items: [
       { to: '/admin/floors', label: '階層の解放', note: '未解放・解放予定・解放済みの切り替え、今すぐ解放、日時の予約' },
+      { to: '/admin/ultimates', label: '奥義の公開', note: '奥義をサイトに出す日時の予約、今すぐ公開、下書きに戻す' },
       { to: '/admin/inquiries', label: '問い合わせ', note: '届いた内容の確認、対応状況・メモ' },
       { to: '/admin/c/news', label: 'お知らせ', note: '作成・予約・ピン留め' },
       { to: '/admin/c/modpackVersions', label: 'MODパック', note: '新しい版の登録・最新版の切り替え' },

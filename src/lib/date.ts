@@ -47,3 +47,13 @@ export function dateOfDay(day1Date: string, day: number, time: string): Date {
   const start = new Date(`${day1Date}T${time}:00+09:00`);
   return new Date(start.getTime() + (day - 1) * DAY_MS);
 }
+
+/**
+ * その日時が何日目か（日本時間の日付で数える。1日目より前は 0 以下）。
+ * @param day1Date 1日目の日付（YYYY-MM-DD）
+ */
+export function dayNumberOf(day1Date: string, date: Date): number {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day1Date)) throw new Error(`日付の形が違います: ${day1Date}`);
+  const start = new Date(`${day1Date}T00:00:00+09:00`).getTime();
+  return Math.floor((date.getTime() - start) / DAY_MS) + 1;
+}

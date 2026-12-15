@@ -8,7 +8,7 @@ export default defineConfig({
       {
         test: {
           name: 'unit',
-          include: ['src/**/*.test.ts', 'tests/config/**/*.test.ts'],
+          include: ['src/**/*.test.ts', 'tests/config/**/*.test.ts', 'scripts/**/*.test.mjs'],
           environment: 'node',
         },
       },

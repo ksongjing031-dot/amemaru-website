@@ -12,11 +12,15 @@
  * - 書いていないことは作らない。MOD のデータにない項目は空にする（画面では「準備中」）。
  * - 物語の文章（石板・壁画・古代記録・会話・敵の説明文）と、20階の最終決戦は入れない。
  * - 階層・ボスは announced = false（未解放）で入れる。上位職・上位職のスキルは下書き。
+ * - 奥義は公開を予約する（ULTIMATE_PUBLISH_DAY 日目に自動で公開）。それより先に公開する文章では、
+ *   奥義の名前を「奥義」と書く。
  * - 第2章以降の装備は、その章が始まるまで見せないよう下書きにする。
  * 出力にはネタバレが入るので、リポジトリには入れない（.gitignore 済み）。
+ * 報告（report.md）は GitHub Actions の画面に出るので、隠しているものの名前は書かない。
  */
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { basename, join, relative, resolve } from 'node:path';
+import { replaceNames } from './lib.mjs';
 
 const modRoot = resolve(process.argv[2] ?? '../amemaru-lost-connection');
 const outDir = resolve(process.argv[3] ?? 'seed/production/out');
@@ -158,6 +162,11 @@ const upperNames = new Set(Object.values(jobs).map((j) => j.upper?.name).filter(
 
 // ---------- スキル ----------
 
+// 奥義を公開する日（依頼者の指定 2026-12-16：奥義は10日目から確認できるので、それまで隠す）。
+// 日時は、Firestore に入れるときに、入れる先の「日程設定」（1日目の日付・階層の解放時刻）から決める。
+const ULTIMATE_PUBLISH_DAY = 10;
+const ultimateNames = [];
+
 for (const [slug, job] of Object.entries(jobs)) {
   if (job.kind !== 'combat') continue;
   const dir = join(dataDir, 'skills', slug);
@@ -176,6 +185,8 @@ for (const [slug, job] of Object.entries(jobs)) {
   skills.forEach((skill, index) => {
     const s = skill.data;
     const isPassive = s.type === 'passive';
+    const isUltimate = s.ultimate === true;
+    if (isUltimate) ultimateNames.push(s.name);
     const requires = (s.requires ?? [])
       .map((r) => `「${nameOf[local(r.skill)] ?? local(r.skill)}」${r.rank ?? 1}段以上`)
       .join('、');
@@ -191,11 +202,17 @@ for (const [slug, job] of Object.entries(jobs)) {
       school: s.school ?? '',
       conditions: requires ? `前提：${requires}` : '',
       upper: Boolean(s.upper_rank),
-      status: s.upper_rank ? 'draft' : 'published', // 上位職で開くスキル・奥義は下書き
+      // 奥義は公開を予約（ULTIMATE_PUBLISH_DAY 日目に自動で公開）。上位職で開くほかのスキルは下書き
+      ...(isUltimate ? { ultimate: true, publishAt: { $day: ULTIMATE_PUBLISH_DAY } } : {}),
+      status: isUltimate ? 'scheduled' : s.upper_rank ? 'draft' : 'published',
       order: (index + 1) * 10,
     });
   });
-  source(`jobs/${slug}/skills/*`, dir, `${skills.length}件（name, description, cooldown, cost.mp, min_level, max_rank, requires, upper_rank）`);
+  source(
+    `jobs/${slug}/skills/*`,
+    dir,
+    `${skills.length}件（name, description, cooldown, cost.mp, min_level, max_rank, requires, upper_rank, ultimate。奥義は${ULTIMATE_PUBLISH_DAY}日目に公開の予約）`,
+  );
 
   // 覚醒（レベルで開く効果）
   (job.awakenings ?? []).forEach((a, i) => {
@@ -215,9 +232,10 @@ for (const [slug, job] of Object.entries(jobs)) {
       status: sameAsUpper ? 'draft' : 'published',
       order: 10000 + i,
     });
-    if (sameAsUpper) problems.push(`jobs/${slug}/skills/awakening-${a.id}：覚醒「${a.name}」が上位職と同じ名前なので、下書きにしました`);
+    if (sameAsUpper) problems.push(`jobs/${slug}/skills/awakening-${a.id}：覚醒の名前が上位職と同じなので、下書きにしました`);
   });
 }
+
 
 // ---------- 生産職のアイテム ----------
 
@@ -361,6 +379,19 @@ for (const file of floorFiles) {
   source(`bosses/${bossId}`, enemyPath, 'name, level, stats.hp（+ 階の boss_room.hp_per_extra_player）、攻撃名は ja_jp.json の cast.*、攻略のヒントは boss.*.tip.*');
 }
 
+// 奥義の名前は、奥義の公開日時まで出さない。先に公開する文章（職業のゲージの説明など）では「奥義」と書く
+for (const [path, doc] of Object.entries(docs)) {
+  if (doc.status !== 'published') continue;
+  const changed = [];
+  for (const [key, value] of Object.entries(doc)) {
+    const replaced = replaceNames(value, ultimateNames);
+    if (JSON.stringify(replaced) === JSON.stringify(value)) continue;
+    doc[key] = replaced;
+    changed.push(key);
+  }
+  if (changed.length > 0) problems.push(`${path}：公開する文章（${changed.join('・')}）に奥義の名前があったので、「奥義」に置き換えました`);
+}
+
 // ---------- 書き出し ----------
 
 await mkdir(outDir, { recursive: true });
@@ -379,8 +410,9 @@ const row = ([label, match]) => {
   const list = entries.filter(match);
   const published = list.filter(([, d]) => d.status === 'published').length;
   const draft = list.filter(([, d]) => d.status === 'draft').length;
+  const scheduled = list.filter(([, d]) => d.status === 'scheduled').length;
   const hidden = list.filter(([, d]) => d.announced === false).length;
-  return `| ${label} | ${list.length} | ${published} | ${draft} | ${hidden} |`;
+  return `| ${label} | ${list.length} | ${published} | ${scheduled} | ${draft} | ${hidden} |`;
 };
 const report = [
   '# 本番用の初期データ（MOD から作ったもの）の報告',
@@ -390,8 +422,8 @@ const report = [
   '',
   '## 件数',
   '',
-  '| 種類 | 件数 | 公開 | 下書き | 未解放（announced = false） |',
-  '| --- | --- | --- | --- | --- |',
+  '| 種類 | 件数 | 公開 | 公開の予約 | 下書き | 未解放（announced = false） |',
+  '| --- | --- | --- | --- | --- | --- |',
   ...kinds.map(row),
   '',
   '## どのファイルから取ったか',

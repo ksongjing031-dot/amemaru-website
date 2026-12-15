@@ -5,6 +5,9 @@
 
 export type Status = 'draft' | 'published';
 
+/** 公開を予約できるもの（スキル）：scheduled は、公開日時（publishAt）を過ぎると公開される */
+export type SchedulableStatus = Status | 'scheduled';
+
 export interface WithId {
   id: string;
 }
@@ -248,7 +251,11 @@ export interface Skill extends WithId, Meta {
   cooldownSec: number | null;
   conditions?: string;
   order: number;
-  status: Status;
+  status: SchedulableStatus;
+  /** status が scheduled のときの公開日時（それまでは Security Rules が読ませない） */
+  publishAt?: Date | null;
+  /** 奥義（上位職で覚える大技） */
+  ultimate?: boolean;
   /** 追加 */
   type?: 'active' | 'passive' | 'awakening';
   school?: string;
