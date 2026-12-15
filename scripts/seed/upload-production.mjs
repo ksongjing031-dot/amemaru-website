@@ -56,7 +56,13 @@ const getSchedule = () => {
   schedulePromise ??= db
     .doc('siteContent/schedule')
     .get()
-    .then((snapshot) => (snapshot.exists ? snapshot.data() : (docs['siteContent/schedule'] ?? null)));
+    .then((snapshot) => {
+      const schedule = snapshot.exists ? snapshot.data() : (docs['siteContent/schedule'] ?? null);
+      console.log(
+        `{ "$day": N } は、${snapshot.exists ? '入れる先' : '初期データ'}の日程設定（1日目 ${schedule?.day1Date ?? '未定'}・階層の解放時刻 ${schedule?.floorReleaseTime || '18:00'}）で計算します。`,
+      );
+      return schedule;
+    });
   return schedulePromise;
 };
 
