@@ -1,0 +1,179 @@
+/*
+ * 画面から使うデータの読み込み。
+ * Security Rules と同じ条件で絞り込んで読む（条件が足りないと、Firestore が読み込みを断るため）。
+ */
+import { NotVisibleError, getSource, type DocData } from './source';
+import type {
+  Boss,
+  Craftable,
+  Faq,
+  Floor,
+  FloorDetail,
+  GameSystem,
+  Gimmick,
+  HomeContent,
+  Job,
+  ModpackVersion,
+  News,
+  PenaltiesContent,
+  PrivacyContent,
+  RuleSection,
+  RulesMetaContent,
+  ScheduleContent,
+  SiteSettings,
+  Skill,
+  StartContent,
+} from './types';
+
+const PUBLISHED = { field: 'status', op: '==', value: 'published' } as const;
+
+const byOrder = (a: { order?: number }, b: { order?: number }) => (a.order ?? 0) - (b.order ?? 0);
+
+/** 読めないもの（未公開・未解放）は null にする */
+async function getVisibleDoc<T>(path: string): Promise<T | null> {
+  try {
+    const source = await getSource();
+    return (await source.getDoc(path)) as T | null;
+  } catch (error) {
+    if (error instanceof NotVisibleError) return null;
+    throw error;
+  }
+}
+
+async function queryPublished<T>(collectionPath: string): Promise<T[]> {
+  const source = await getSource();
+  return (await source.query(collectionPath, [PUBLISHED])) as unknown as T[];
+}
+
+// ---------- 1ページ1ドキュメント ----------
+
+export type SiteContentName = 'home' | 'start' | 'schedule' | 'penalties' | 'rulesMeta' | 'site' | 'privacy';
+
+interface SiteContentMap {
+  home: HomeContent;
+  start: StartContent;
+  schedule: ScheduleContent;
+  penalties: PenaltiesContent;
+  rulesMeta: RulesMetaContent;
+  site: SiteSettings;
+  privacy: PrivacyContent;
+}
+
+export function getSiteContent<K extends SiteContentName>(name: K): Promise<SiteContentMap[K] | null> {
+  return getVisibleDoc<SiteContentMap[K]>(`siteContent/${name}`);
+}
+
+// ---------- お知らせ ----------
+
+/**
+ * 公開中のお知らせ（ピン留めを先頭に、新しい順）。
+ * 端末の時計が進んでいると Firestore が読み込みを断ることがあるので、少し前の時刻で絞り込み、
+ * それでも断られたら1日前の時刻で読み直す。
+ */
+export async function getPublishedNews(): Promise<News[]> {
+  const source = await getSource();
+  const load = (offsetMs: number) =>
+    source.query('news', [PUBLISHED, { field: 'publishAt', op: '<=', value: new Date(Date.now() - offsetMs) }]);
+  let docs: DocData[];
+  try {
+    docs = await load(60_000);
+  } catch (error) {
+    if (!(error instanceof NotVisibleError)) throw error;
+    docs = await load(24 * 60 * 60 * 1000);
+  }
+  return (docs as unknown as News[]).sort(
+    (a, b) => Number(b.pinned) - Number(a.pinned) || b.publishAt.getTime() - a.publishAt.getTime(),
+  );
+}
+
+export function getNews(id: string): Promise<News | null> {
+  return getVisibleDoc<News>(`news/${id}`);
+}
+
+// ---------- はじめかた ----------
+
+export async function getModpackVersions(): Promise<ModpackVersion[]> {
+  const versions = await queryPublished<ModpackVersion>('modpackVersions');
+  return versions.sort((a, b) => b.releasedAt.getTime() - a.releasedAt.getTime());
+}
+
+/** 最新版（isLatest のもの。なければいちばん新しいもの） */
+export function pickLatestModpack(versions: ModpackVersion[]): ModpackVersion | null {
+  return versions.find((v) => v.isLatest) ?? versions[0] ?? null;
+}
+
+export async function getFaqs(): Promise<Faq[]> {
+  return (await queryPublished<Faq>('faqs')).sort(byOrder);
+}
+
+// ---------- ルール ----------
+
+export async function getRuleSections(): Promise<RuleSection[]> {
+  return (await queryPublished<RuleSection>('ruleSections')).sort(byOrder);
+}
+
+// ---------- システム ----------
+
+export async function getSystems(): Promise<GameSystem[]> {
+  return (await queryPublished<GameSystem>('systems')).sort(byOrder);
+}
+
+export function getSystem(slug: string): Promise<GameSystem | null> {
+  return getVisibleDoc<GameSystem>(`systems/${slug}`);
+}
+
+// ---------- 職業 ----------
+
+export async function getJobs(): Promise<Job[]> {
+  return (await queryPublished<Job>('jobs')).sort(byOrder);
+}
+
+export function getJob(slug: string): Promise<Job | null> {
+  return getVisibleDoc<Job>(`jobs/${slug}`);
+}
+
+export async function getSkills(jobSlug: string): Promise<Skill[]> {
+  return (await queryPublished<Skill>(`jobs/${jobSlug}/skills`)).sort(byOrder);
+}
+
+export async function getCraftables(jobSlug: string): Promise<Craftable[]> {
+  return (await queryPublished<Craftable>(`jobs/${jobSlug}/craftables`)).sort(byOrder);
+}
+
+// ---------- 階層・ボス・ギミック ----------
+
+/** 告知済みの階（解放予定と解放済み） */
+export async function getAnnouncedFloors(): Promise<Floor[]> {
+  const source = await getSource();
+  const floors = (await source.query('floors', [{ field: 'announced', op: '==', value: true }])) as unknown as Floor[];
+  return floors.sort((a, b) => a.number - b.number);
+}
+
+/** 解放済みか（公開日時を過ぎたか）。実際に読めるかは Security Rules が決める */
+export function isFloorReleased(floor: Pick<Floor, 'announced' | 'releaseAt'>, now = new Date()): boolean {
+  return floor.announced && floor.releaseAt !== null && floor.releaseAt.getTime() <= now.getTime();
+}
+
+export function getFloorDetail(floorNumber: number | string): Promise<FloorDetail | null> {
+  return getVisibleDoc<FloorDetail>(`floorDetails/${floorNumber}`);
+}
+
+export function getBoss(id: string): Promise<Boss | null> {
+  return getVisibleDoc<Boss>(`bosses/${id}`);
+}
+
+export function getGimmick(id: string): Promise<Gimmick | null> {
+  return getVisibleDoc<Gimmick>(`gimmicks/${id}`);
+}
+
+/** 解放済みの階の詳細をまとめて読む（読めなかった階は省く） */
+export async function getReleasedFloorDetails(floors: Floor[]): Promise<Map<number, FloorDetail>> {
+  const released = floors.filter((floor) => isFloorReleased(floor));
+  const details = await Promise.all(released.map((floor) => getFloorDetail(floor.number)));
+  const map = new Map<number, FloorDetail>();
+  released.forEach((floor, i) => {
+    const detail = details[i];
+    if (detail) map.set(floor.number, detail);
+  });
+  return map;
+}

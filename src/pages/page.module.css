@@ -1,0 +1,46 @@
+/* ページ本文の共通の余白と、セクションの見出し */
+.body {
+  display: grid;
+  gap: var(--space-7);
+  padding-block: var(--space-6) var(--space-7);
+}
+
+.section {
+  display: grid;
+  gap: var(--space-4);
+  scroll-margin-top: calc(var(--header-height) + var(--space-4));
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-xl);
+}
+
+/* 見出しの左の小さな菱形 */
+.sectionTitle::before {
+  content: '';
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--color-gold);
+  background: rgb(201 163 90 / 0.25);
+  transform: rotate(45deg);
+}
+
+.sectionTitle .en {
+  display: none;
+  margin-left: auto;
+  font-family: var(--font-pixel);
+  font-size: var(--text-xs);
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  color: var(--color-text-sub);
+}
+
+@media (min-width: 600px) {
+  .sectionTitle .en {
+    display: inline;
+  }
+}

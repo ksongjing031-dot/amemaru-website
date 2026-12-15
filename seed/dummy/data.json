@@ -1,0 +1,326 @@
+{
+  "siteContent/home": {
+    "catchCopy": "【ダミー】つながりが、この世界の力になる。",
+    "introText": "【ダミー】これは画面の確認用の紹介文です。本番の文章は管理画面から登録します。\n\n**太字**や[リンク](https://example.com)も使えます。",
+    "features": [
+      { "title": "【ダミー】コンセプト", "body": "【ダミー】特徴カードの本文です。", "order": 1 },
+      { "title": "【ダミー】協力プレイ", "body": "【ダミー】仲間と協力して進むことを説明する文です。", "order": 2 },
+      { "title": "【ダミー】ダンジョン・ボス戦", "body": "【ダミー】塔の階層とボスの説明です。", "order": 3 },
+      { "title": "【ダミー】職業", "body": "【ダミー】戦闘職と生産職の説明です。", "order": 4 },
+      { "title": "【ダミー】生産・生活", "body": "【ダミー】生産や生活のコンテンツの説明です。", "order": 5 },
+      { "title": "【ダミー】プレイヤー交流", "body": "【ダミー】交流の仕組みの説明です。", "order": 6 }
+    ],
+    "worldStory": "【ダミー】世界観の文章です。\n\n本番では、1日目に分かる範囲だけを載せます。",
+    "worldImages": [],
+    "glossary": [
+      { "term": "【ダミー】用語A", "description": "【ダミー】用語の説明です。" },
+      { "term": "【ダミー】用語B", "description": "【ダミー】用語の説明です。" },
+      { "term": "【ダミー】用語C", "description": "【ダミー】用語の説明です。" }
+    ],
+    "characters": [
+      { "name": "【ダミー】人物A", "description": "【ダミー】人物の紹介です。" },
+      { "name": "【ダミー】人物B", "description": "【ダミー】人物の紹介です。" }
+    ]
+  },
+  "siteContent/start": {
+    "requirements": [
+      { "item": "【ダミー】割り当てるメモリ", "minimum": "4GB", "recommended": "6GB" },
+      { "item": "【ダミー】PCのメモリ", "minimum": "8GB", "recommended": "16GB" },
+      { "item": "【ダミー】OS", "minimum": "64ビット", "recommended": "64ビット" }
+    ],
+    "recommendedRamGb": 6,
+    "minimumRamGb": 4,
+    "ramNote": "【ダミー】メモリの割り当ての注意です。",
+    "serverAddress": "dummy.example.com",
+    "steps": [
+      { "title": "【ダミー】必要なものをそろえる", "body": "【ダミー】手順1の本文です。", "order": 1 },
+      { "title": "【ダミー】アプリを入れる", "body": "【ダミー】手順2の本文です。", "order": 2 },
+      { "title": "【ダミー】ZIPをダウンロードする", "body": "【ダミー】手順3の本文です。**ZIPは解凍しない**。", "order": 3 },
+      { "title": "【ダミー】インポートする", "body": "【ダミー】手順4の本文です。", "order": 4 },
+      { "title": "【ダミー】メモリを設定する", "body": "【ダミー】手順5の本文です。", "order": 5 },
+      { "title": "【ダミー】起動する", "body": "【ダミー】手順6の本文です。", "order": 6 },
+      { "title": "【ダミー】サーバーに接続する", "body": "【ダミー】手順7の本文です。", "order": 7 }
+    ],
+    "updateGuide": "【ダミー】アップデートのしかたの本文です。"
+  },
+  "siteContent/schedule": {
+    "day1Date": "2026-12-24",
+    "floorReleaseTime": "18:00",
+    "nightEventTime": "21:00",
+    "finalBattleTime": "20:30",
+    "epilogueDays": 3,
+    "timezone": "Asia/Tokyo"
+  },
+  "siteContent/penalties": {
+    "rows": [
+      { "level": "1", "name": "【ダミー】注意・警告", "description": "【ダミー】説明です。" },
+      { "level": "2", "name": "【ダミー】一定期間の利用制限", "description": "【ダミー】説明です。" },
+      { "level": "3", "name": "【ダミー】一時的なBAN", "description": "【ダミー】説明です。" },
+      { "level": "4", "name": "【ダミー】永久BAN", "description": "【ダミー】説明です。" }
+    ],
+    "note": "【ダミー】表の下の注記です。"
+  },
+  "siteContent/rulesMeta": { "lastUpdatedAt": { "$rel": "-1d" } },
+  "siteContent/site": {
+    "externalLinks": [{ "label": "【ダミー】Discord", "url": "https://example.com/" }],
+    "copyright": "© 2026 【ダミー】AMEMARU"
+  },
+  "siteContent/privacy": {
+    "body": "【ダミー】プライバシーポリシーの本文です。\n\n## 【ダミー】集める情報\n\n- 【ダミー】項目1\n- 【ダミー】項目2"
+  },
+
+  "news/urgent": {
+    "title": "【ダミー】緊急メンテナンスのお知らせ",
+    "body": "【ダミー】緊急のお知らせの本文です。",
+    "category": "maintenance",
+    "priority": "urgent",
+    "status": "published",
+    "publishAt": { "$rel": "-2h" },
+    "pinned": true
+  },
+  "news/important": {
+    "title": "【ダミー】MODパック 0.2.0 を公開しました",
+    "body": "【ダミー】重要なお知らせの本文です。\n\n- 変更点1\n- 変更点2",
+    "category": "update",
+    "priority": "important",
+    "status": "published",
+    "publishAt": { "$rel": "-1d" },
+    "pinned": false
+  },
+  "news/floor": {
+    "title": "【ダミー】2階が解放されました",
+    "body": "【ダミー】新階層解放のお知らせの本文です。",
+    "category": "floor",
+    "priority": "normal",
+    "status": "published",
+    "publishAt": { "$rel": "-2d" },
+    "pinned": false
+  },
+  "news/event": {
+    "title": "【ダミー】夜のイベントのお知らせ",
+    "body": "【ダミー】イベントのお知らせの本文です。",
+    "category": "event",
+    "priority": "normal",
+    "status": "published",
+    "publishAt": { "$rel": "-3d" },
+    "pinned": false
+  },
+  "news/site": {
+    "title": "【ダミー】サイトを公開しました",
+    "body": "【ダミー】サイト更新のお知らせの本文です。",
+    "category": "site",
+    "priority": "normal",
+    "status": "published",
+    "publishAt": { "$rel": "-4d" },
+    "pinned": false
+  },
+  "news/issue": {
+    "title": "【ダミー】不具合のお知らせ",
+    "body": "【ダミー】不具合のお知らせの本文です。",
+    "category": "issue",
+    "priority": "important",
+    "status": "published",
+    "publishAt": { "$rel": "-5d" },
+    "pinned": false
+  },
+  "news/old1": { "title": "【ダミー】古いお知らせ1", "body": "【ダミー】本文です。", "category": "site", "priority": "normal", "status": "published", "publishAt": { "$rel": "-6d" }, "pinned": false },
+  "news/old2": { "title": "【ダミー】古いお知らせ2", "body": "【ダミー】本文です。", "category": "event", "priority": "normal", "status": "published", "publishAt": { "$rel": "-7d" }, "pinned": false },
+  "news/old3": { "title": "【ダミー】古いお知らせ3", "body": "【ダミー】本文です。", "category": "update", "priority": "normal", "status": "published", "publishAt": { "$rel": "-8d" }, "pinned": false },
+  "news/old4": { "title": "【ダミー】古いお知らせ4", "body": "【ダミー】本文です。", "category": "site", "priority": "normal", "status": "published", "publishAt": { "$rel": "-9d" }, "pinned": false },
+  "news/old5": { "title": "【ダミー】古いお知らせ5", "body": "【ダミー】本文です。", "category": "maintenance", "priority": "normal", "status": "published", "publishAt": { "$rel": "-10d" }, "pinned": false },
+  "news/old6": { "title": "【ダミー】古いお知らせ6", "body": "【ダミー】本文です。", "category": "site", "priority": "normal", "status": "published", "publishAt": { "$rel": "-11d" }, "pinned": false },
+  "news/draft": { "title": "【ダミー】下書きのお知らせ（見えてはいけない）", "body": "【ダミー】本文です。", "category": "site", "priority": "normal", "status": "draft", "publishAt": { "$rel": "-1d" }, "pinned": false },
+  "news/scheduled": { "title": "【ダミー】予約したお知らせ（見えてはいけない）", "body": "【ダミー】本文です。", "category": "floor", "priority": "important", "status": "published", "publishAt": { "$rel": "+1d" }, "pinned": true },
+
+  "modpackVersions/v010": {
+    "version": "0.1.0",
+    "downloadUrl": "https://github.com/ksongjing031-dot/amemaru-lost-connection/releases/download/v0.1.0/dummy.zip",
+    "fileSize": "【ダミー】約 100 MB",
+    "minecraftVersion": "1.20.1",
+    "forgeVersion": "47.4.29",
+    "changelog": "【ダミー】最初の版です。",
+    "releasedAt": { "$rel": "-10d" },
+    "isLatest": false,
+    "status": "published"
+  },
+  "modpackVersions/v020": {
+    "version": "0.2.0",
+    "downloadUrl": "https://github.com/ksongjing031-dot/amemaru-lost-connection/releases/download/v0.2.0/dummy.zip",
+    "fileSize": "【ダミー】約 120 MB",
+    "minecraftVersion": "1.20.1",
+    "forgeVersion": "47.4.29",
+    "changelog": "【ダミー】変更点です。\n\n- 変更1\n- 変更2",
+    "releasedAt": { "$rel": "-1d" },
+    "isLatest": true,
+    "status": "published"
+  },
+  "modpackVersions/v030": {
+    "version": "0.3.0（下書き。見えてはいけない）",
+    "downloadUrl": "https://github.com/ksongjing031-dot/amemaru-lost-connection/releases/download/v0.3.0/dummy.zip",
+    "fileSize": "【ダミー】約 130 MB",
+    "minecraftVersion": "1.20.1",
+    "forgeVersion": "47.4.29",
+    "changelog": "【ダミー】下書きです。",
+    "releasedAt": { "$rel": "+1d" },
+    "isLatest": false,
+    "status": "draft"
+  },
+
+  "faqs/f1": { "question": "【ダミー】インポートで「Invalid File」と出る", "answer": "【ダミー】回答です。", "category": "import", "order": 1, "status": "published" },
+  "faqs/f2": { "question": "【ダミー】起動しない・落ちる", "answer": "【ダミー】回答です。", "category": "launch", "order": 2, "status": "published" },
+  "faqs/f3": { "question": "【ダミー】サーバーに入れない", "answer": "【ダミー】回答です。", "category": "connect", "order": 3, "status": "published" },
+  "faqs/f4": { "question": "【ダミー】下書きのFAQ（見えてはいけない）", "answer": "【ダミー】回答です。", "category": "other", "order": 4, "status": "draft" },
+
+  "ruleSections/basic": { "title": "【ダミー】基本ルール", "body": "【ダミー】基本ルールの本文です。\n\n- ルール1\n- ルール2", "order": 1, "status": "published" },
+  "ruleSections/cheat": { "title": "【ダミー】チート・不正MOD", "body": "【ダミー】本文です。", "order": 2, "status": "published" },
+  "ruleSections/trade": { "title": "【ダミー】アイテムの受け渡し", "body": "【ダミー】本文です。", "order": 3, "status": "published" },
+  "ruleSections/draft": { "title": "【ダミー】下書きの章（見えてはいけない）", "body": "【ダミー】本文です。", "order": 4, "status": "draft" },
+
+  "systems/party": { "name": "【ダミー】パーティ・レイド", "category": "coop", "summary": "【ダミー】概要です。", "specification": "【ダミー】仕様です。", "usage": "【ダミー】使い方です。", "notes": "【ダミー】注意事項です。", "images": [], "status": "published", "order": 1 },
+  "systems/market": { "name": "【ダミー】フリーマーケット", "category": "coop", "summary": "【ダミー】概要です。", "specification": "", "usage": "", "notes": "", "images": [], "status": "published", "order": 2 },
+  "systems/revive": { "name": "【ダミー】ダウン・蘇生", "category": "combat", "summary": "【ダミー】概要です。", "specification": "【ダミー】仕様です。", "images": [], "status": "published", "order": 3 },
+  "systems/level": { "name": "【ダミー】レベル・ステータス", "category": "growth", "summary": "【ダミー】概要です。", "images": [], "status": "published", "order": 4 },
+  "systems/fishing": { "name": "【ダミー】釣り", "category": "life", "summary": "【ダミー】概要です。", "images": [], "status": "published", "order": 5 },
+  "systems/connection": { "name": "【ダミー】コネクション量", "category": "other", "summary": "【ダミー】概要です。", "images": [], "status": "published", "order": 6 },
+  "systems/draft": { "name": "【ダミー】下書きのシステム（見えてはいけない）", "category": "other", "summary": "【ダミー】概要です。", "images": [], "status": "draft", "order": 7 },
+
+  "jobs/knight": {
+    "nameJa": "【ダミー】ナイト",
+    "nameEn": "Knight",
+    "type": "combat",
+    "roles": ["tank"],
+    "roleLabel": "【ダミー】タンク",
+    "summary": "【ダミー】職業の概要です。",
+    "combatStyle": "【ダミー】戦闘スタイルです。",
+    "strengths": ["【ダミー】得意1", "【ダミー】得意2"],
+    "weaknesses": ["【ダミー】苦手1"],
+    "recommendedPlaystyle": "",
+    "weapon": "【ダミー】片手剣と盾",
+    "gauge": { "name": "【ダミー】ゲージ", "description": "【ダミー】ゲージの説明です。" },
+    "schools": [
+      { "id": "a", "name": "【ダミー】流派A", "description": "【ダミー】流派の説明です。" },
+      { "id": "b", "name": "【ダミー】流派B", "description": "【ダミー】流派の説明です。" }
+    ],
+    "status": "published",
+    "order": 10
+  },
+  "jobs/wizard": {
+    "nameJa": "【ダミー】ウィザード",
+    "nameEn": "Wizard",
+    "type": "combat",
+    "roles": [],
+    "roleLabel": "【ダミー】範囲魔法",
+    "summary": "【ダミー】職業の概要です。",
+    "weapon": "【ダミー】杖",
+    "gauge": null,
+    "schools": [],
+    "status": "published",
+    "order": 20
+  },
+  "jobs/knight-upper": {
+    "nameJa": "【ダミー】上位職（見えてはいけない）",
+    "type": "combat",
+    "baseJob": "knight",
+    "status": "draft",
+    "order": 11
+  },
+  "jobs/weaponsmith": {
+    "nameJa": "【ダミー】武器職人",
+    "nameEn": "Weaponsmith",
+    "type": "craft",
+    "summary": "【ダミー】生産職の概要です。",
+    "specialty": "【ダミー】武器の制作・強化・修理",
+    "workshop": "【ダミー】武器工房",
+    "status": "published",
+    "order": 200
+  },
+  "jobs/knight/skills/s1": { "name": "【ダミー】スキル1", "effect": "【ダミー】効果の説明です。", "cooldownSec": 8, "cooldownPerRank": -0.5, "mpCost": 12, "minLevel": 1, "maxRank": 5, "type": "active", "school": "a", "conditions": "", "order": 1, "status": "published" },
+  "jobs/knight/skills/s2": { "name": "【ダミー】スキル2", "effect": "【ダミー】効果の説明です。", "cooldownSec": 20, "mpCost": 30, "minLevel": 10, "maxRank": 5, "type": "active", "school": "b", "order": 2, "status": "published" },
+  "jobs/knight/skills/s3": { "name": "【ダミー】パッシブ", "effect": "【ダミー】常に効く効果です。", "cooldownSec": null, "minLevel": 5, "maxRank": 3, "type": "passive", "school": "a", "order": 3, "status": "published" },
+  "jobs/knight/skills/s4": { "name": "【ダミー】上位職のスキル（見えてはいけない）", "effect": "【ダミー】", "cooldownSec": 60, "type": "active", "upper": true, "order": 4, "status": "draft" },
+  "jobs/wizard/skills/s1": { "name": "【ダミー】魔法1", "effect": "【ダミー】効果の説明です。", "cooldownSec": null, "type": "active", "order": 1, "status": "published" },
+  "jobs/weaponsmith/craftables/c1": { "name": "【ダミー】見習いの剣", "description": "【ダミー】説明です。", "materials": "【ダミー】鉄 ×3、木材 ×1", "generation": 1, "slot": "weapon", "order": 1, "status": "published" },
+  "jobs/weaponsmith/craftables/c2": { "name": "【ダミー】見習いの杖", "description": "", "materials": "", "generation": 1, "slot": "weapon", "order": 2, "status": "published" },
+
+  "floors/1": { "number": 1, "announced": true, "plannedDate": { "$rel": "-2d" }, "releaseAt": { "$rel": "-2d" }, "displayName": "【ダミー】1階" },
+  "floors/2": { "number": 2, "announced": true, "plannedDate": { "$rel": "-1d" }, "releaseAt": { "$rel": "-1d" }, "displayName": "???" },
+  "floors/3": { "number": 3, "announced": true, "plannedDate": { "$rel": "+1d" }, "releaseAt": null, "displayName": "???" },
+  "floors/4": { "number": 4, "announced": true, "plannedDate": null, "releaseAt": null, "displayName": "" },
+  "floors/5": { "number": 5, "announced": false, "plannedDate": null, "releaseAt": null, "displayName": "【ダミー】見えてはいけない階" },
+
+  "floorDetails/1": {
+    "announced": true,
+    "releaseAt": { "$rel": "-2d" },
+    "name": "【ダミー】始まりの草原",
+    "chapter": 1,
+    "chapterTitle": "【ダミー】第1章",
+    "features": "【ダミー】エリアの特徴です。",
+    "monsters": ["【ダミー】モンスターA", "【ダミー】モンスターB"],
+    "recommendedLevel": { "min": 1, "max": 8 },
+    "items": ["【ダミー】素材A", "【ダミー】素材B"],
+    "bossIds": ["b1"],
+    "gimmickIds": ["g1", "g2"]
+  },
+  "floorDetails/2": {
+    "announced": true,
+    "releaseAt": { "$rel": "-1d" },
+    "name": "【ダミー】忘れられた森",
+    "chapter": 1,
+    "chapterTitle": "【ダミー】第1章",
+    "features": "",
+    "monsters": [],
+    "recommendedLevel": { "min": 6, "max": 13 },
+    "items": [],
+    "bossIds": [],
+    "gimmickIds": []
+  },
+  "floorDetails/3": { "announced": true, "releaseAt": { "$rel": "+1d" }, "name": "【ダミー】見えてはいけない詳細", "bossIds": ["b3"], "gimmickIds": ["g3"] },
+  "floorDetails/5": { "announced": false, "releaseAt": null, "name": "【ダミー】見えてはいけない詳細" },
+
+  "bosses/b1": {
+    "floorNumber": 1,
+    "announced": true,
+    "releaseAt": { "$rel": "-2d" },
+    "name": "【ダミー】草原の主",
+    "hp": 24000,
+    "hpNote": "【ダミー】1人のときの値。人数が増えると上がります。",
+    "basicInfo": "【ダミー】基本情報です。",
+    "attackPatterns": [
+      { "name": "【ダミー】突進", "description": "【ダミー】攻撃の説明です。" },
+      { "name": "【ダミー】薙ぎ払い", "description": "【ダミー】攻撃の説明です。" }
+    ],
+    "specialSkills": [{ "name": "【ダミー】仲間を集める", "description": "【ダミー】特殊スキルの説明です。" }],
+    "tips": "【ダミー】攻略のヒントです。",
+    "recommendedParty": "",
+    "gimmickIds": ["g1"]
+  },
+  "bosses/b3": { "floorNumber": 3, "announced": true, "releaseAt": { "$rel": "+1d" }, "name": "【ダミー】見えてはいけないボス" },
+
+  "gimmicks/g1": {
+    "floorNumber": 1,
+    "announced": true,
+    "releaseAt": { "$rel": "-2d" },
+    "name": "【ダミー】石柱の封印",
+    "summary": "【ダミー】ギミックの概要です。",
+    "trigger": "【ダミー】発生条件です。",
+    "hints": ["【ダミー】ヒント1です。", "【ダミー】ヒント2です。", "【ダミー】ヒント3です。"],
+    "steps": "【ダミー】攻略手順です。\n\n1. 手順1\n2. 手順2",
+    "solution": "【ダミー】正解です。",
+    "order": 1
+  },
+  "gimmicks/g2": {
+    "floorNumber": 1,
+    "announced": true,
+    "releaseAt": { "$rel": "-2d" },
+    "name": "【ダミー】同時に踏む台",
+    "summary": "【ダミー】ギミックの概要です。",
+    "trigger": "",
+    "hints": [],
+    "steps": "",
+    "solution": "",
+    "order": 2
+  },
+  "gimmicks/g3": { "floorNumber": 3, "announced": true, "releaseAt": { "$rel": "+1d" }, "name": "【ダミー】見えてはいけないギミック", "solution": "【ダミー】見えてはいけない" },
+
+  "siteContentDrafts/home": { "catchCopy": "【ダミー】下書き（見えてはいけない）" }
+}

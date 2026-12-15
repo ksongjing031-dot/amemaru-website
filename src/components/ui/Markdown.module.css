@@ -1,0 +1,96 @@
+/* 管理者が Markdown で書いた本文の見た目 */
+.prose {
+  display: grid;
+  gap: var(--space-4);
+  overflow-wrap: anywhere;
+}
+
+.prose > * {
+  margin: 0;
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+  margin-top: var(--space-3);
+  font-size: var(--text-lg);
+  color: var(--color-text);
+}
+
+.prose h2 {
+  font-size: var(--text-xl);
+}
+
+.prose ul,
+.prose ol {
+  display: grid;
+  gap: var(--space-1);
+  padding-left: 1.5em;
+}
+
+.prose li::marker {
+  color: var(--color-gold);
+}
+
+.prose blockquote {
+  padding: var(--space-3) var(--space-4);
+  border-left: 3px solid var(--color-magic);
+  background: rgb(90 184 255 / 0.06);
+  color: var(--color-text-sub);
+}
+
+.prose code {
+  padding: 0.1em 0.35em;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-deep);
+  font-size: 0.9em;
+}
+
+.prose pre {
+  padding: var(--space-3);
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-deep);
+}
+
+.prose pre code {
+  padding: 0;
+  border: 0;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.prose th,
+.prose td {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose th {
+  background: var(--color-surface-raised);
+}
+
+.prose img {
+  height: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.prose hr {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.prose strong {
+  color: var(--color-gold-strong);
+}

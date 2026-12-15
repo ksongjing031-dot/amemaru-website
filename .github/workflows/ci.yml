@@ -1,0 +1,54 @@
+name: CI
+
+# どのブランチに push しても、型チェック・ビルド・禁止語チェック・ルールのテストを行う
+on:
+  push:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: 型チェック・ビルド
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: 型チェック
+        run: npm run typecheck
+      - name: Lint
+        run: npm run lint
+      - name: 禁止語チェック
+        run: npm run check:words
+      - name: 単体テスト
+        run: npm test
+      - name: ビルド
+        run: npm run build
+
+  rules:
+    name: Security Rules のテスト
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Emulator のキャッシュ
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/firebase/emulators
+          key: firebase-emulators-${{ hashFiles('package-lock.json') }}
+      - run: npm ci
+      - name: Emulator でルールのテスト
+        run: npm run emulators:test

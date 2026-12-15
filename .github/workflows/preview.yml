@@ -1,0 +1,49 @@
+name: Preview
+
+# プルリクエストごとに、確認用のプレビューURL（7日間有効）を作る。
+# 本番のデータ（Firestore）を読むが、本番のサイトとルールには影響しない。
+# Secrets に FIREBASE_SERVICE_ACCOUNT が登録されるまでは、何もせずに終わる。
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+  checks: write
+
+jobs:
+  preview:
+    name: プレビューURLを作る
+    runs-on: ubuntu-latest
+    env:
+      HAS_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT != '' }}
+    steps:
+      - name: 鍵の確認
+        if: env.HAS_SERVICE_ACCOUNT != 'true'
+        run: echo "::notice::FIREBASE_SERVICE_ACCOUNT が未登録のため、プレビューを飛ばしました"
+
+      - uses: actions/checkout@v5
+        if: env.HAS_SERVICE_ACCOUNT == 'true'
+      - uses: actions/setup-node@v5
+        if: env.HAS_SERVICE_ACCOUNT == 'true'
+        with:
+          node-version: 22
+          cache: npm
+      - if: env.HAS_SERVICE_ACCOUNT == 'true'
+        run: npm ci
+      - if: env.HAS_SERVICE_ACCOUNT == 'true'
+        run: npm run build
+
+      - name: プロジェクトIDを読み込む
+        if: env.HAS_SERVICE_ACCOUNT == 'true'
+        env:
+          SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: echo "FIREBASE_PROJECT_ID=$(printf '%s' "$SERVICE_ACCOUNT" | jq -r .project_id)" >> "$GITHUB_ENV"
+
+      - uses: FirebaseExtended/action-hosting-deploy@v0.11.0
+        if: env.HAS_SERVICE_ACCOUNT == 'true'
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: ${{ env.FIREBASE_PROJECT_ID }}
+          expires: 7d

@@ -1,0 +1,54 @@
+name: Deploy
+
+# main に入った内容を、本番（Firebase Hosting・Security Rules・インデックス）に公開する。
+# Secrets に FIREBASE_SERVICE_ACCOUNT が登録されるまでは、何もせずに終わる。
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: 本番に公開
+    runs-on: ubuntu-latest
+    env:
+      HAS_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT != '' }}
+    steps:
+      - name: 鍵の確認
+        if: env.HAS_SERVICE_ACCOUNT != 'true'
+        run: echo "::notice::FIREBASE_SERVICE_ACCOUNT が未登録のため、公開を飛ばしました（Firebase 準備ガイドの 10 を参照）"
+
+      - uses: actions/checkout@v5
+        if: env.HAS_SERVICE_ACCOUNT == 'true'
+      - uses: actions/setup-node@v5
+        if: env.HAS_SERVICE_ACCOUNT == 'true'
+        with:
+          node-version: 22
+          cache: npm
+      - if: env.HAS_SERVICE_ACCOUNT == 'true'
+        run: npm ci
+      - name: ビルド
+        if: env.HAS_SERVICE_ACCOUNT == 'true'
+        run: npm run build
+
+      - name: 鍵を読み込む
+        if: env.HAS_SERVICE_ACCOUNT == 'true'
+        env:
+          SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          KEY_FILE="$RUNNER_TEMP/service-account.json"
+          printf '%s' "$SERVICE_ACCOUNT" > "$KEY_FILE"
+          echo "GOOGLE_APPLICATION_CREDENTIALS=$KEY_FILE" >> "$GITHUB_ENV"
+          echo "FIREBASE_PROJECT_ID=$(jq -r .project_id "$KEY_FILE")" >> "$GITHUB_ENV"
+
+      - name: 公開（Hosting・Firestore のルールとインデックス・Storage のルール）
+        if: env.HAS_SERVICE_ACCOUNT == 'true'
+        run: >-
+          npx firebase deploy
+          --only hosting,firestore:rules,firestore:indexes,storage
+          --project "$FIREBASE_PROJECT_ID"
+          --non-interactive

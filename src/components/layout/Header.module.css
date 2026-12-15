@@ -1,0 +1,218 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--header-height);
+  border-bottom: 1px solid var(--color-border);
+  background: rgb(11 15 23 / 0.92);
+  backdrop-filter: blur(8px);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  height: 100%;
+}
+
+.logoLink {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  text-decoration: none;
+}
+
+.nav {
+  order: 3;
+  margin-left: var(--space-2);
+}
+
+/* スマートフォン：ハンバーガーメニュー */
+.menuButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+
+.menuIcon {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 20px;
+}
+
+.menuIcon span {
+  display: block;
+  height: 2px;
+  background: var(--color-text);
+  transition: transform var(--duration-base) var(--easing), opacity var(--duration-base) var(--easing);
+}
+
+.menuIcon[data-open='true'] span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menuIcon[data-open='true'] span:nth-child(2) {
+  opacity: 0;
+}
+
+.menuIcon[data-open='true'] span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.menu {
+  position: fixed;
+  inset: var(--header-height) 0 auto 0;
+  display: none;
+  max-height: calc(100dvh - var(--header-height));
+  margin: 0;
+  padding: var(--space-3) var(--content-padding) var(--space-5);
+  overflow-y: auto;
+  list-style: none;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg);
+  box-shadow: var(--shadow-card);
+}
+
+.menu[data-open='true'] {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-2);
+}
+
+.link {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 56px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  text-decoration: none;
+  transition: border-color var(--duration-fast) var(--easing), box-shadow var(--duration-fast) var(--easing);
+}
+
+.link:hover {
+  color: var(--color-text);
+  border-color: var(--color-magic);
+  box-shadow: var(--glow-magic);
+}
+
+.en {
+  font-family: var(--font-pixel);
+  font-size: var(--text-sm);
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+}
+
+.ja {
+  font-size: var(--text-xs);
+  color: var(--color-text-sub);
+  line-height: 1.4;
+}
+
+.active {
+  border-color: var(--color-gold);
+}
+
+.active .en {
+  color: var(--color-gold-strong);
+}
+
+.download {
+  order: 2;
+  gap: var(--space-1);
+  margin-left: auto;
+  min-height: 40px;
+  padding-inline: var(--space-2);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+@media (min-width: 480px) {
+  .download {
+    gap: var(--space-2);
+    padding-inline: var(--space-3);
+    font-size: var(--text-sm);
+  }
+}
+
+/* とても狭い画面では、ダウンロードボタンをアイコンだけにする */
+@media (max-width: 359px) {
+  .download span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+/* PC：横並びのメニュー */
+@media (min-width: 1080px) {
+  .nav {
+    order: 2;
+    margin-left: auto;
+  }
+
+  .menuButton {
+    display: none;
+  }
+
+  .menu,
+  .menu[data-open='true'] {
+    position: static;
+    display: flex;
+    gap: var(--space-1);
+    max-height: none;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .link {
+    align-items: center;
+    min-height: 48px;
+    padding: var(--space-1) var(--space-2);
+    border-color: transparent;
+  }
+
+  .link:hover {
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  .link:hover .en {
+    color: var(--color-blue-pale);
+    text-shadow: 0 0 8px rgb(90 184 255 / 0.6);
+  }
+
+  .active {
+    border-color: transparent;
+    box-shadow: inset 0 -2px 0 var(--color-gold);
+  }
+
+  .en {
+    font-size: 0.8125rem;
+  }
+
+  .ja {
+    font-size: 0.6875rem;
+  }
+
+  .download {
+    order: 3;
+    margin-left: var(--space-3);
+  }
+}

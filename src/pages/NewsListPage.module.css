@@ -1,0 +1,18 @@
+.layout {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.paged {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+  font-variant-numeric: tabular-nums;
+}

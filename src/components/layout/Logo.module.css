@@ -1,0 +1,65 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+  color: var(--color-text);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+}
+
+.main {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  background: linear-gradient(180deg, #f3e2b6 0%, var(--color-gold) 70%, #8c6e33 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.sub {
+  font-family: var(--font-pixel);
+  letter-spacing: 0.22em;
+  color: var(--color-blue-pale);
+  text-shadow: 0 0 8px rgb(90 184 255 / 0.45);
+}
+
+/* 結晶（大結晶をかたどった菱形） */
+.crystal {
+  position: relative;
+  flex: none;
+  width: 0.9em;
+  height: 1.3em;
+  background: linear-gradient(160deg, #d9f2ff 0%, var(--color-magic) 45%, #1c4f80 100%);
+  clip-path: polygon(50% 0, 100% 45%, 50% 100%, 0 45%);
+  filter: drop-shadow(0 0 6px rgb(90 184 255 / 0.8));
+}
+
+.header {
+  font-size: 1.05rem;
+}
+
+.header .sub {
+  font-size: 0.5rem;
+}
+
+.hero {
+  font-size: clamp(2rem, 9vw, 4.25rem);
+  gap: var(--space-4);
+}
+
+.hero .sub {
+  font-size: 0.3em;
+}
+
+.hero .crystal {
+  width: 0.7em;
+  height: 1.05em;
+}
