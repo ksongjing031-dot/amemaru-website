@@ -160,9 +160,32 @@ a.card:hover,
   list-style: none;
 }
 
+/* 目次のリンク：本文の色で、下線は出さない（カーソルを乗せたとき・選んだときだけ色と下線を出す） */
 .tocList a {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
   padding-block: var(--space-1);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+/* 項目の前の「›」の印 */
+.tocList a::before {
+  content: '';
+  flex: none;
+  width: 0.4em;
+  height: 0.4em;
+  margin-inline: 0.1em 0.15em;
+  border-top: 2px solid var(--color-accent);
+  border-right: 2px solid var(--color-accent);
+  transform: rotate(45deg);
+}
+
+.tocList a:hover,
+.tocList a:focus-visible {
+  color: var(--color-accent-strong);
+  text-decoration: underline;
 }
 
 /* 項目名と中身の組 */
