@@ -99,7 +99,7 @@ export default function HomePage() {
           >
             {(items) => <NewsList items={items.slice(0, 5)} />}
           </DataView>
-          <Link to="/news" className={styles.more}>
+          <Link to="/news" className={`${styles.more} ${common.moreLink}`}>
             お知らせの一覧へ
           </Link>
         </Section>

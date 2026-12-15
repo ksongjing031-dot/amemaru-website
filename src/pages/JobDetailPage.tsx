@@ -39,7 +39,7 @@ export default function JobDetailPage() {
           {(j) => (j.type === 'craft' ? <CraftJob job={j} /> : <CombatJob job={j} />)}
         </DataView>
         <Link to="/jobs" className={common.backLink}>
-          ← 職業の一覧へ戻る
+          職業の一覧へ戻る
         </Link>
       </div>
     </>

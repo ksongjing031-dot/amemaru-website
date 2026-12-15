@@ -67,7 +67,7 @@ export default function SystemDetailPage() {
           )}
         </DataView>
         <Link to="/system" className={common.backLink}>
-          ← システムの一覧へ戻る
+          システムの一覧へ戻る
         </Link>
       </div>
     </>
