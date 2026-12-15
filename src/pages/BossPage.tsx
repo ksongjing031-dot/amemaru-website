@@ -111,7 +111,7 @@ export default function BossPage() {
           )}
         </DataView>
         <Link to="/guide" className={common.backLink}>
-          ← 階層の一覧へ戻る
+          階層の一覧へ戻る
         </Link>
       </div>
     </>

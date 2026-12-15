@@ -48,7 +48,7 @@ export default function NewsDetailPage() {
           )}
         </DataView>
         <Link to="/news" className={common.backLink}>
-          ← お知らせの一覧へ戻る
+          お知らせの一覧へ戻る
         </Link>
       </div>
     </>
