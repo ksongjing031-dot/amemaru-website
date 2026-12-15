@@ -16,7 +16,7 @@ export function Logo({ size = 'header', as: Tag = 'span', id }: LogoProps) {
     <Tag id={id} className={`${styles.logo} ${styles[size]}`}>
       <span className={styles.crystal} aria-hidden="true" />
       <span className={styles.text}>
-        <span className={styles.main}>AMEMARU</span>
+        <span className={styles.main}>AMEMARU</span>{' '}
         <span className={styles.sub}>LOST CONNECTION</span>
       </span>
     </Tag>

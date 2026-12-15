@@ -1,3 +1,4 @@
+import { TableScroll } from '../components/ui/TableScroll';
 import common from '../components/ui/common.module.css';
 import { DataView } from '../components/ui/DataView';
 import { Markdown } from '../components/ui/Markdown';
@@ -62,7 +63,7 @@ export default function RulesPage() {
           <DataView state={penalties} isEmpty={(p) => !p.rows?.length} skeleton={<Skeleton lines={4} />}>
             {(p) => (
               <div className={styles.stack}>
-                <div className={common.tableWrap}>
+                <TableScroll label="ペナルティの表">
                   <table className={`${common.table} ${common.tableWide}`}>
                     <thead>
                       <tr>
@@ -81,7 +82,7 @@ export default function RulesPage() {
                       ))}
                     </tbody>
                   </table>
-                </div>
+                </TableScroll>
                 <Markdown source={p.note} />
               </div>
             )}

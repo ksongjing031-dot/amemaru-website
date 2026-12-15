@@ -33,8 +33,9 @@ export function Header() {
   return (
     <header className={styles.header}>
       <div className={`container ${styles.inner}`}>
-        <Link to="/" className={styles.logoLink} aria-label="AMEMARU: LOST CONNECTION ホームへ">
+        <Link to="/" className={styles.logoLink}>
           <Logo />
+          <span className="visually-hidden">（ホームへ）</span>
         </Link>
 
         <nav aria-label="メインメニュー" className={styles.nav}>

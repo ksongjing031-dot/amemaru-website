@@ -1,3 +1,4 @@
+import { TableScroll } from '../components/ui/TableScroll';
 import { Link, useParams } from 'react-router';
 import { JobIcon, RoleBadges } from '../components/jobs/JobParts';
 import common from '../components/ui/common.module.css';
@@ -184,7 +185,7 @@ function SkillTables({ skills, job }: { skills: Skill[]; job: Job }) {
   return (
     <div className={styles.stack}>
       {groups.map((group) => (
-        <div key={group.key} className={common.tableWrap}>
+        <TableScroll key={group.key} label={`${group.title}の表`}>
           <table className={`${common.table} ${common.tableWide}`}>
             <caption>{group.title}</caption>
             <thead>
@@ -209,7 +210,7 @@ function SkillTables({ skills, job }: { skills: Skill[]; job: Job }) {
               ))}
             </tbody>
           </table>
-        </div>
+        </TableScroll>
       ))}
     </div>
   );
@@ -240,7 +241,7 @@ function CraftJob({ job }: { job: Job }) {
 
 function CraftTable({ items }: { items: Craftable[] }) {
   return (
-    <div className={common.tableWrap}>
+    <TableScroll label="生産アイテムの表">
       <table className={`${common.table} ${common.tableWide}`}>
         <thead>
           <tr>
@@ -259,6 +260,6 @@ function CraftTable({ items }: { items: Craftable[] }) {
           ))}
         </tbody>
       </table>
-    </div>
+    </TableScroll>
   );
 }

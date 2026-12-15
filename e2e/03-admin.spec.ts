@@ -4,7 +4,7 @@
  * Google ログインは、Auth Emulator のログイン画面で「新しいアカウント」を作って行う。
  */
 import { expect, test, type Page } from '@playwright/test';
-import { collectErrors, readFirestoreDoc, registerAdmin, snap } from './helpers';
+import { collectErrors, expectAccessible, readFirestoreDoc, registerAdmin, snap } from './helpers';
 
 test.describe.configure({ mode: 'serial' });
 
@@ -177,6 +177,14 @@ test('問い合わせを開いて、画像を確かめ、対応状況とメモ�
   expect(saved?.status).toEqual({ stringValue: 'in_progress' });
   expect(saved?.adminNote).toEqual({ stringValue: 'E2E で確認しました' });
   expect(saved?.updatedBy).toHaveProperty('stringValue');
+});
+
+test('管理画面の文字と背景のコントラストが足りている', async () => {
+  for (const path of ['/admin', '/admin/inquiries', '/admin/floors', '/admin/c/news', '/admin/new/news', '/admin/site/home', '/admin/c/jobs']) {
+    await page.goto(path);
+    await page.waitForLoadState('networkidle');
+    await expectAccessible(page, path, ['color-contrast']);
+  }
 });
 
 test('管理画面の操作中に、エラーが出ていない', () => {

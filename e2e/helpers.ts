@@ -3,6 +3,7 @@
  * Emulator には「Bearer owner」で問い合わせると、Security Rules を通さずに読み書きできる
  * （テストの準備と確認のためだけに使う。ブラウザの画面は、ふつうの人と同じくルールを通る）。
  */
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
 export const PROJECT_ID = 'demo-amemaru';
@@ -76,4 +77,19 @@ export function samplePng(): Buffer {
     'iVBORw0KGgoAAAANSUhEUgAAAEAAAAAoCAIAAADBrGu+AAAAT0lEQVR4Xu3RAQkAIQAEQTXNZzKdUeVTLMJMgjt2fvuMl62Xx/8cqClQU6CmQE2BmgI1BWoK1BSoKVBToKZATYGaAjUFagrUFKgpUFOgdgH9NgFycLlKoQAAAABJRU5ErkJggg==',
     'base64',
   );
+}
+
+/**
+ * アクセシビリティの検査（axe）。違反があれば、規則と場所の一覧で失敗する。
+ * rules を指定しないときは WCAG 2.1 の A・AA をすべて調べる。
+ */
+export async function expectAccessible(page: Page, where: string, rules?: string[]) {
+  const builder = new AxeBuilder({ page });
+  if (rules) builder.withRules(rules);
+  else builder.withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']);
+  const { violations } = await builder.analyze();
+  const found = violations.flatMap((violation) =>
+    violation.nodes.map((node) => `${violation.id}（${violation.help}）: ${node.target.join(' ')}`),
+  );
+  expect(found, `${where} にアクセシビリティの問題があります`).toEqual([]);
 }

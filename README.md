@@ -14,9 +14,9 @@ Minecraft MMORPG「AMEMARU: LOST CONNECTION」の公式ポータルサイトで�
 | --- | --- |
 | Node.js | 22.22 以上 |
 | 画面 | React 19 + TypeScript + Vite、React Router |
-| スタイル | CSS Modules + CSS変数（`src/styles/tokens.css`） |
+| スタイル | CSS Modules + CSS変数（`src/styles/tokens.css`）。配色は明るい背景に濃紺の文字・青の差し色。色を変えるときは `tokens.css` の値だけを変える |
 | Firebase | Firestore（公開ページは Firestore Lite）、Storage、Authentication、Hosting、App Check |
-| テスト | Vitest、`@firebase/rules-unit-testing`（Security Rules） |
+| テスト | Vitest、`@firebase/rules-unit-testing`（Security Rules）、Playwright（画面）、axe（アクセシビリティ） |
 | Java | 21（Firebase Emulator を動かすときだけ） |
 
 ## 手元で動かす
@@ -48,6 +48,7 @@ GitHub に push すると、上のチェックがすべて GitHub Actions で動
 画面を通しで試すテスト（`e2e/`）では、次のことを確かめています。
 
 - 公開ページがエラーなく表示され、未公開・未解放のデータが通信にも出ないこと（PC とスマートフォンの幅）
+- 公開ページに WCAG 2.1 の A・AA の問題がないこと（文字と背景のコントラストを含む。管理画面はコントラストだけ）
 - お問い合わせを送ると問い合わせ番号が出て、内容と画像が保存されること。ロボット対策と60秒の再送信の防止
 - 管理画面：ログイン、お知らせの公開と予約、MODパックの登録（ダウンロードボタンの行き先が変わる）、階の「今すぐ解放」、HOME の下書きの公開、問い合わせの対応
 
