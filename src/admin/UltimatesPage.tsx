@@ -177,8 +177,11 @@ export default function UltimatesPage() {
     dayDate = dateOfDay(schedule.day1Date, day, time);
   }
   const reserveDate = fromLocalInput(reserve);
-  const dayLabel = (date: unknown) =>
-    date instanceof Date && schedule?.day1Date ? `（${dayNumberOf(schedule.day1Date, date)}日目）` : '';
+  const dayLabel = (date: unknown) => {
+    if (!(date instanceof Date) || !schedule?.day1Date) return '';
+    const n = dayNumberOf(schedule.day1Date, date);
+    return n >= 1 ? `（${n}日目）` : '（1日目より前）';
+  };
 
   return (
     <div className={styles.page}>
