@@ -32,7 +32,7 @@
   font-family: var(--font-pixel);
   font-size: var(--text-sm);
   letter-spacing: 0.15em;
-  color: var(--color-blue-pale);
+  color: var(--color-secondary);
 }
 
 .styleList {
@@ -52,7 +52,7 @@
 
 .styleList dt {
   font-weight: 700;
-  color: var(--color-gold-strong);
+  color: var(--color-accent-strong);
 }
 
 .styleList dd {

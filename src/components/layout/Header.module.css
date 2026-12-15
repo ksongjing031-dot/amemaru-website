@@ -4,7 +4,7 @@
   z-index: 50;
   height: var(--header-height);
   border-bottom: 1px solid var(--color-border);
-  background: rgb(11 15 23 / 0.92);
+  background: color-mix(in srgb, var(--color-bg) 92%, transparent);
   backdrop-filter: blur(8px);
 }
 
@@ -102,8 +102,8 @@
 
 .link:hover {
   color: var(--color-text);
-  border-color: var(--color-magic);
-  box-shadow: var(--glow-magic);
+  border-color: var(--color-highlight);
+  box-shadow: var(--glow-highlight);
 }
 
 .en {
@@ -120,11 +120,11 @@
 }
 
 .active {
-  border-color: var(--color-gold);
+  border-color: var(--color-accent);
 }
 
 .active .en {
-  color: var(--color-gold-strong);
+  color: var(--color-accent-strong);
 }
 
 .download {
@@ -194,13 +194,13 @@
   }
 
   .link:hover .en {
-    color: var(--color-blue-pale);
-    text-shadow: 0 0 8px rgb(90 184 255 / 0.6);
+    color: var(--color-secondary);
+    text-shadow: var(--glow-text);
   }
 
   .active {
     border-color: transparent;
-    box-shadow: inset 0 -2px 0 var(--color-gold);
+    box-shadow: inset 0 -2px 0 var(--color-accent);
   }
 
   .en {

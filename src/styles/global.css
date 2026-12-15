@@ -23,7 +23,7 @@ body {
   min-height: 100vh;
   background-color: var(--color-bg);
   background-image:
-    radial-gradient(ellipse 80% 50% at 50% -10%, rgb(90 184 255 / 0.08), transparent 60%),
+    var(--page-glow),
     linear-gradient(var(--color-bg), var(--color-bg-deep));
   background-attachment: fixed;
   color: var(--color-text);
@@ -50,7 +50,7 @@ p {
 }
 
 a {
-  color: var(--color-blue-pale);
+  color: var(--color-secondary);
   text-underline-offset: 0.2em;
 }
 
@@ -73,12 +73,12 @@ textarea {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-magic);
+  outline: 2px solid var(--color-highlight);
   outline-offset: 2px;
 }
 
 ::selection {
-  background: rgb(90 184 255 / 0.35);
+  background: color-mix(in srgb, var(--color-highlight) 35%, transparent);
 }
 
 /* 画面には出さず、読み上げには使う文字 */
@@ -125,20 +125,20 @@ textarea {
 
 .button:hover {
   color: var(--color-text);
-  border-color: var(--color-magic);
-  box-shadow: var(--glow-magic);
+  border-color: var(--color-highlight);
+  box-shadow: var(--glow-highlight);
 }
 
 .button--primary {
-  border-color: var(--color-gold);
-  background: linear-gradient(180deg, var(--color-gold-strong), var(--color-gold));
-  color: var(--color-on-gold);
+  border-color: var(--color-accent);
+  background: linear-gradient(180deg, var(--color-accent-strong), var(--color-accent));
+  color: var(--color-on-accent);
 }
 
 .button--primary:hover {
-  color: var(--color-on-gold);
-  border-color: var(--color-gold-strong);
-  box-shadow: var(--glow-gold);
+  color: var(--color-on-accent);
+  border-color: var(--color-accent-strong);
+  box-shadow: var(--glow-accent);
 }
 
 .button:disabled,

@@ -33,13 +33,13 @@
 }
 
 .current {
-  color: var(--color-gold-strong);
+  color: var(--color-accent-strong);
   font-weight: 700;
 }
 
 .current .number {
-  border-color: var(--color-gold);
-  background: rgb(201 163 90 / 0.2);
+  border-color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 20%, transparent);
 }
 
 .done .number {

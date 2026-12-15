@@ -18,7 +18,7 @@
   font-family: var(--font-serif);
   font-weight: 700;
   letter-spacing: 0.18em;
-  background: linear-gradient(180deg, #f3e2b6 0%, var(--color-gold) 70%, #8c6e33 100%);
+  background: var(--logo-fill);
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
@@ -27,8 +27,8 @@
 .sub {
   font-family: var(--font-pixel);
   letter-spacing: 0.22em;
-  color: var(--color-blue-pale);
-  text-shadow: 0 0 8px rgb(90 184 255 / 0.45);
+  color: var(--color-secondary);
+  text-shadow: var(--glow-text);
 }
 
 /* 結晶（大結晶をかたどった菱形） */
@@ -37,9 +37,9 @@
   flex: none;
   width: 0.9em;
   height: 1.3em;
-  background: linear-gradient(160deg, #d9f2ff 0%, var(--color-magic) 45%, #1c4f80 100%);
+  background: var(--logo-mark);
   clip-path: polygon(50% 0, 100% 45%, 50% 100%, 0 45%);
-  filter: drop-shadow(0 0 6px rgb(90 184 255 / 0.8));
+  filter: var(--logo-mark-glow);
 }
 
 .header {

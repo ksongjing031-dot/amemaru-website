@@ -23,23 +23,23 @@
 
 .notice {
   padding: var(--space-3) var(--space-4);
-  border-left: 3px solid var(--color-magic);
-  background: rgb(90 184 255 / 0.08);
+  border-left: 3px solid var(--color-highlight);
+  background: color-mix(in srgb, var(--color-highlight) 8%, transparent);
   font-size: var(--text-sm);
 }
 
 .errorBox {
   padding: var(--space-3) var(--space-4);
   border-left: 3px solid var(--color-danger);
-  background: rgb(255 143 143 / 0.08);
+  background: color-mix(in srgb, var(--color-danger) 8%, transparent);
   color: var(--color-danger);
   font-size: var(--text-sm);
 }
 
 .success {
   padding: var(--space-3) var(--space-4);
-  border-left: 3px solid #7fd99a;
-  background: rgb(127 217 154 / 0.08);
+  border-left: 3px solid var(--color-success);
+  background: color-mix(in srgb, var(--color-success) 8%, transparent);
   font-size: var(--text-sm);
 }
 
@@ -85,8 +85,8 @@
 }
 
 .statusPublished {
-  border: 1px solid #7fd99a;
-  color: #7fd99a;
+  border: 1px solid var(--color-success);
+  color: var(--color-success);
 }
 
 .statusScheduled {
@@ -142,7 +142,7 @@
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-sm);
-  background: var(--color-bg-deep);
+  background: var(--color-input);
   color: var(--color-text);
 }
 
@@ -223,7 +223,7 @@
 }
 
 .danger {
-  border-color: rgb(255 143 143 / 0.6);
+  border-color: color-mix(in srgb, var(--color-danger) 60%, transparent);
   color: var(--color-danger);
 }
 
@@ -281,7 +281,7 @@
 }
 
 .menu a:hover {
-  border-color: var(--color-magic);
+  border-color: var(--color-highlight);
 }
 
 .menu strong {
@@ -295,7 +295,7 @@
 
 .menuGroup h2 {
   font-size: var(--text-lg);
-  color: var(--color-gold-strong);
+  color: var(--color-accent-strong);
 }
 
 .row {
