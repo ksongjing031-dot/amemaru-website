@@ -37,10 +37,21 @@ npm run lint           … 書き方のチェック
 npm run check:words    … ネタバレの禁止語のチェック
 npm test               … 単体テスト
 npm run emulators:test … Emulator の中で Security Rules のテスト
+npm run e2e            … Emulator とダミーデータで、画面を通しで試す（公開ページ・お問い合わせ・管理画面）
 npm run build          … 本番用にビルド（dist/ に出力）
+npm run dev:mock       … Firebase なしで、ダミーデータだけで画面を見る（見た目の確認用）
 ```
 
 GitHub に push すると、上のチェックがすべて GitHub Actions で動きます（`.github/workflows/ci.yml`）。
+`npm run e2e` を手元で動かすときは、先に `npx playwright install chromium` でブラウザを入れてください。
+
+画面を通しで試すテスト（`e2e/`）では、次のことを確かめています。
+
+- 公開ページがエラーなく表示され、未公開・未解放のデータが通信にも出ないこと（PC とスマートフォンの幅）
+- お問い合わせを送ると問い合わせ番号が出て、内容と画像が保存されること。ロボット対策と60秒の再送信の防止
+- 管理画面：ログイン、お知らせの公開と予約、MODパックの登録（ダウンロードボタンの行き先が変わる）、階の「今すぐ解放」、HOME の下書きの公開、問い合わせの対応
+
+GitHub Actions で動かしたときのスクリーンショットは、`e2e-screenshots` ブランチに置かれます（毎回上書き。ダミーデータの画面だけです）。
 
 ## 設定値
 
@@ -56,8 +67,23 @@ GitHub に push すると、上のチェックがすべて GitHub Actions で動
 | どのブランチでも push | `ci.yml` | 型チェック・ビルド・禁止語チェック・ルールのテスト |
 | プルリクエスト | `preview.yml` | 確認用のプレビューURL（7日間有効）を作り、プルリクエストに書き込む |
 | `main` に入る | `deploy.yml` | 本番に公開（Hosting・Firestore のルールとインデックス・Storage のルール） |
+| 手動で実行 | `seed.yml` | 本番の Firestore に初期データを入れる（MOD のリポジトリから作る。まだないものだけ） |
 
 公開には、リポジトリの Secrets に `FIREBASE_SERVICE_ACCOUNT`（デプロイ用の鍵）が必要です。登録されるまでは、プレビューと公開は何もせずに終わります。
+
+## お問い合わせのしくみ
+
+| もの | 置き場所 | 読める人 |
+| --- | --- | --- |
+| 問い合わせの内容 | Firestore の `inquiries/{問い合わせ番号}` | 管理者だけ |
+| 添付画像 | Storage の `inquiries/{問い合わせ番号}/1.png` など | 管理者だけ |
+
+- 問い合わせ番号は `AML-YYYYMMDD-XXXXXX`（日付は日本時間、XXXXXX は紛らわしい 0・O・1・I・L を除いたランダムな6文字）。Cloud Functions を使わないので、連番ではありません。
+- だれでも「作成」だけできます。必須の項目・文字数・型・カテゴリー・対応状況の初期値（`new`）は、Security Rules で確かめます（`src/data/inquiry.ts` と同じ条件）。文字数は Security Rules と同じ数え方（絵文字は2文字）です。
+- 添付画像は、問い合わせを送ってから30分以内に、その問い合わせに書いたファイル名でだけ置けます（画像だけ、1枚5MBまで、3枚まで）。5MB を超える画像は、ブラウザで縮小してから送ります。
+- スパム対策：ロボットだけが入力する見えない欄、送信後60秒の再送信の防止、App Check（reCAPTCHA Enterprise。Storage で有効にする）。
+- 管理画面の「問い合わせ」で、一覧（種類・対応状況で絞り込み）、詳細、添付画像、対応状況（未対応・対応中・対応済み・対応不要）、管理者用メモを扱えます。
+- Storage のルールが Firestore を読む（`firestore.get`）ので、Storage のサービスアカウントに「Firebase Rules Firestore Service Agent」のロールが必要です（Firebase 準備ガイドの「あとでお願いすること」）。
 
 ## ネタバレの禁止語のチェック
 
@@ -78,7 +104,10 @@ src/
 ├─ lib/                  Firebase への接続・日付など
 └─ styles/               デザイントークンと共通のスタイル
 tests/rules/             Security Rules のテスト
-scripts/                 禁止語のチェックなどの道具
+e2e/                     画面を通しで試すテスト（Playwright）
+seed/dummy/              Emulator・画面確認用のダミーデータ（本文に【ダミー】）
+seed/production/         本番用の初期データのうち、ネタバレのない文章の下書き
+scripts/                 禁止語のチェック・初期データの投入などの道具
 firestore.rules          Firestore のセキュリティルール
 storage.rules            Storage のセキュリティルール
 firebase.json            Hosting・Emulator の設定

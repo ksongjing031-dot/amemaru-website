@@ -355,3 +355,13 @@ export interface PrivacyContent extends Meta {
   /** Markdown */
   body?: string;
 }
+
+/** お問い合わせのページの設定 */
+export interface ContactContent extends Meta {
+  /** フォームの上に出す案内（Markdown） */
+  intro?: string;
+  /** 「返信先（Discord）」欄の説明 */
+  replyToHelp?: string;
+  /** 「発生場所」の選択肢に足す場所（解放済みの階と「その他」は自動で入る） */
+  extraLocations?: string[];
+}

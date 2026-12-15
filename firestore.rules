@@ -3,7 +3,7 @@ rules_version = '2';
 // Firestore のセキュリティルール
 // - 公開するデータは、公開状態のものだけを全員が読める。書き込みは管理者だけ。
 // - 未解放の階層・ボス・ギミックは、解放日時を過ぎるまでデータそのものを読めない。
-// - 問い合わせは、一般の人は作成だけできる（フェーズ3で入力の検証を足す）。
+// - 問い合わせは、一般の人は作成だけできる（入力の中身もここで検証する）。
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -121,10 +121,75 @@ service cloud.firestore {
 
     // ---------- 問い合わせ ----------
 
+    // 一般の人は「作成」だけできる（自分が送ったものも読めない）。
+    // 同じ番号の問い合わせがすでにあると「更新」になるので、上書きもできない。
     match /inquiries/{inquiryId} {
-      // フェーズ3で、入力の検証つきの作成を許可する
-      allow create: if false;
+      allow create: if isValidInquiryId(inquiryId) && isValidInquiry(request.resource.data);
       allow read, update, delete: if isAdmin();
+    }
+
+    // 問い合わせ番号：AML-YYYYMMDD-XXXXXX（紛らわしい 0・O・1・I・L は使わない）
+    function isValidInquiryId(id) {
+      return id.matches('^AML-[0-9]{8}-[2-9A-HJKMNP-Z]{6}$');
+    }
+
+    // 任意の文字の項目：送るなら、空でない max 文字以内の文字
+    function optionalText(data, key, max) {
+      return !(key in data) || (data[key] is string && data[key].size() > 0 && data[key].size() <= max);
+    }
+
+    // 入力の検証（src/data/inquiry.ts と同じ条件）
+    function isValidInquiry(d) {
+      let required = ['category', 'playerName', 'body', 'status', 'createdAt', 'agreedToPrivacy'];
+      let optional = ['occurredAt', 'location', 'relatedPlayers', 'replyTo', 'attachments', 'bug', 'report'];
+      return d.keys().hasAll(required)
+        && d.keys().hasOnly(required.concat(optional))
+        && d.category in ['bug', 'report', 'question', 'request', 'other']
+        && d.playerName is string && d.playerName.matches('^[A-Za-z0-9_]{3,16}$')
+        && d.body is string && d.body.size() >= 10 && d.body.size() <= 3000
+        && d.status == 'new'
+        && d.createdAt == request.time
+        && d.agreedToPrivacy == true
+        && (!('occurredAt' in d) || d.occurredAt is timestamp)
+        && optionalText(d, 'location', 60)
+        && optionalText(d, 'relatedPlayers', 200)
+        && optionalText(d, 'replyTo', 40)
+        && (!('attachments' in d) || isValidAttachments(d.attachments))
+        && (!('bug' in d) || (d.category == 'bug' && isValidBugDetails(d.bug)))
+        && (d.category == 'report') == ('report' in d)
+        && (!('report' in d) || isValidReportDetails(d.report));
+    }
+
+    // 添付ファイルの名前：1〜3枚、1.png・2.jpg のような名前だけ
+    function isValidAttachments(names) {
+      return names is list
+        && names.size() >= 1 && names.size() <= 3
+        && names.toSet().size() == names.size()
+        && names.hasOnly([
+          '1.png', '1.jpg', '1.webp', '1.gif',
+          '2.png', '2.jpg', '2.webp', '2.gif',
+          '3.png', '3.jpg', '3.webp', '3.gif'
+        ]);
+    }
+
+    // バグ報告の追加項目（どれも任意）
+    function isValidBugDetails(bug) {
+      return bug is map
+        && bug.keys().hasOnly(['conditions', 'steps', 'expected', 'actual', 'frequency'])
+        && optionalText(bug, 'conditions', 1000)
+        && optionalText(bug, 'steps', 1000)
+        && optionalText(bug, 'expected', 1000)
+        && optionalText(bug, 'actual', 1000)
+        && (!('frequency' in bug) || bug.frequency in ['always', 'sometimes', 'once']);
+    }
+
+    // 違反報告の追加項目（対象のプレイヤー名は必須）
+    function isValidReportDetails(report) {
+      return report is map
+        && report.keys().hasAll(['targetPlayer'])
+        && report.keys().hasOnly(['targetPlayer', 'violation'])
+        && report.targetPlayer is string && report.targetPlayer.matches('^[A-Za-z0-9_]{3,16}$')
+        && optionalText(report, 'violation', 200);
     }
 
     // ここに書いていないコレクションは、誰も読み書きできない

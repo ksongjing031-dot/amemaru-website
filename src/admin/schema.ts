@@ -468,6 +468,21 @@ export const SITE_CONTENTS: Record<string, SiteContentDef> = {
     viewPath: '/privacy',
     fields: [{ key: 'body', label: '本文', type: 'markdown' }],
   },
+  contact: {
+    title: 'お問い合わせのページ',
+    drafts: false,
+    viewPath: '/contact',
+    help: '届いた問い合わせは、管理画面のトップの「問い合わせ」で確認できます。',
+    fields: [
+      { key: 'intro', label: 'フォームの上に出す案内（返信の方法や目安など）', type: 'markdown' },
+      { key: 'replyToHelp', label: '「返信先（Discord のユーザー名）」欄の説明（空なら「運営からの返信が必要なときに入力してください。」）', type: 'text' },
+      {
+        key: 'extraLocations',
+        label: '「発生場所・階層」に足す選択肢（解放済みの階と「その他」は自動で入ります）',
+        type: 'strings',
+      },
+    ],
+  },
   schedule: {
     title: '日程設定',
     drafts: false,

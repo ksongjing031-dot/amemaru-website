@@ -2,7 +2,9 @@ rules_version = '2';
 
 // Storage のセキュリティルール
 // - public/：サイトに載せる画像。全員が読める。アップロードは管理者だけ（画像・10MBまで）。
-// - inquiries/：問い合わせの添付。読めるのは管理者だけ（作成はフェーズ3で許可する）。
+// - inquiries/：問い合わせの添付。読めるのは管理者だけ。作成は、送ったばかりの問い合わせに書いたファイルだけ。
+// ※ firestore.get / exists を使うので、Storage のサービスアカウントに
+//   「Firebase Rules Firestore Service Agent」のロールが必要（README・準備ガイド参照）。
 service firebase.storage {
   match /b/{bucket}/o {
 
@@ -22,9 +24,22 @@ service firebase.storage {
       allow delete: if isAdmin();
     }
 
+    // 問い合わせの添付：画像・5MBまで。
+    // 問い合わせを送ってから30分以内に、その問い合わせに書いたファイル名（1.png など）でだけ置ける。
+    // 本番では、すでにあるファイルへの書き込みは update になるので、上書きもできない（create だけ許可）。
+    // （Emulator は上書きも create として扱うため、上書きの禁止はテストでは確かめられない。
+    //   問い合わせ番号は送った本人しか知らないので、ほかの人が上書きすることもない）
     match /inquiries/{inquiryId}/{fileName} {
-      allow create: if false;
+      allow create: if isImage()
+        && request.resource.size <= 5 * 1024 * 1024
+        && inquiryExpects(inquiryId, fileName);
       allow read, delete: if isAdmin();
+    }
+
+    function inquiryExpects(inquiryId, fileName) {
+      let inquiry = firestore.get(/databases/(default)/documents/inquiries/$(inquiryId)).data;
+      return fileName in inquiry.get('attachments', [])
+        && request.time < inquiry.createdAt + duration.value(30, 'm');
     }
 
     // ここに書いていない場所は、誰も読み書きできない
