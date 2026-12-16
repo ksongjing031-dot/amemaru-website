@@ -10,7 +10,7 @@ import {
   type RulesTestEnvironment,
 } from '@firebase/rules-unit-testing';
 import { collection, doc, getDoc, getDocs, query, setDoc, Timestamp, where } from 'firebase/firestore';
-import { afterAll, beforeAll, beforeEach, describe, it } from 'vitest';
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 
 let env: RulesTestEnvironment;
 
@@ -136,6 +136,67 @@ describe('お知らせ', () => {
     );
     await assertFails(getDocs(collection(guest(), 'news')));
     await assertFails(getDocs(query(collection(guest(), 'news'), where('status', '==', 'published'))));
+  });
+});
+
+describe('公開を予約したスキル（奥義など）', () => {
+  beforeEach(async () => {
+    await seed({
+      'jobs/knight/skills/normal': { name: 'ふつうのスキル', status: 'published' },
+      'jobs/knight/skills/due': { name: '公開日時を過ぎた奥義', status: 'scheduled', publishAt: past(), ultimate: true },
+      'jobs/knight/skills/waiting': { name: '公開日時がまだの奥義', status: 'scheduled', publishAt: future(), ultimate: true },
+      'jobs/knight/skills/noTime': { name: '公開日時のない予約', status: 'scheduled', ultimate: true },
+      'jobs/knight/skills/draft': { name: '下書きの奥義', status: 'draft', publishAt: past(), ultimate: true },
+    });
+  });
+
+  it('公開日時を過ぎるまでは、1件ずつでも読めない', async () => {
+    await assertSucceeds(getDoc(doc(guest(), 'jobs/knight/skills/due')));
+    await assertFails(getDoc(doc(guest(), 'jobs/knight/skills/waiting')));
+    await assertFails(getDoc(doc(player(), 'jobs/knight/skills/waiting')));
+    await assertFails(getDoc(doc(guest(), 'jobs/knight/skills/noTime')));
+  });
+
+  it('下書きは、公開日時が過去でも読めない', async () => {
+    await assertFails(getDoc(doc(guest(), 'jobs/knight/skills/draft')));
+  });
+
+  it('一覧は、予約・公開日時で絞り込んだときだけ読め、まだのものは入らない', async () => {
+    const now = Timestamp.fromMillis(Date.now() - 60 * 1000);
+    const snapshot = await assertSucceeds(
+      getDocs(
+        query(
+          collection(guest(), 'jobs/knight/skills'),
+          where('status', '==', 'scheduled'),
+          where('publishAt', '<=', now),
+        ),
+      ),
+    );
+    expect(snapshot.docs.map((d) => d.id)).toEqual(['due']);
+    // 公開日時で絞り込まないと、まだのものが混ざりうるので断られる
+    await assertFails(getDocs(query(collection(guest(), 'jobs/knight/skills'), where('status', '==', 'scheduled'))));
+    // 未来の日時で絞り込んでも断られる
+    await assertFails(
+      getDocs(
+        query(
+          collection(guest(), 'jobs/knight/skills'),
+          where('status', '==', 'scheduled'),
+          where('publishAt', '<=', future()),
+        ),
+      ),
+    );
+  });
+
+  it('公開済みのスキルの一覧は、これまでどおり読める（予約のものは入らない）', async () => {
+    const snapshot = await assertSucceeds(
+      getDocs(query(collection(guest(), 'jobs/knight/skills'), where('status', '==', 'published'))),
+    );
+    expect(snapshot.docs.map((d) => d.id)).toEqual(['normal']);
+  });
+
+  it('管理者は、予約中のものも読める', async () => {
+    await assertSucceeds(getDoc(doc(admin(), 'jobs/knight/skills/waiting')));
+    await assertSucceeds(getDocs(collection(admin(), 'jobs/knight/skills')));
   });
 });
 

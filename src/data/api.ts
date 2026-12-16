@@ -46,6 +46,28 @@ async function queryPublished<T>(collectionPath: string): Promise<T[]> {
   return (await source.query(collectionPath, [PUBLISHED])) as unknown as T[];
 }
 
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * status で絞り込み、さらに公開日時（publishAt）が今より前のものだけを読む。
+ * 端末の時計が進んでいると Firestore が読み込みを断ることがあるので、少し前の時刻で絞り込み、
+ * それでも断られたら1日前の時刻で読み直す。
+ */
+async function queryDue(collectionPath: string, status: string): Promise<DocData[]> {
+  const source = await getSource();
+  const load = (offsetMs: number) =>
+    source.query(collectionPath, [
+      { field: 'status', op: '==', value: status },
+      { field: 'publishAt', op: '<=', value: new Date(Date.now() - offsetMs) },
+    ]);
+  try {
+    return await load(60_000);
+  } catch (error) {
+    if (!(error instanceof NotVisibleError)) throw error;
+    return load(DAY_MS);
+  }
+}
+
 // ---------- 1ページ1ドキュメント ----------
 
 export type SiteContentName = 'home' | 'start' | 'schedule' | 'penalties' | 'rulesMeta' | 'site' | 'privacy' | 'contact';
@@ -67,22 +89,9 @@ export function getSiteContent<K extends SiteContentName>(name: K): Promise<Site
 
 // ---------- お知らせ ----------
 
-/**
- * 公開中のお知らせ（ピン留めを先頭に、新しい順）。
- * 端末の時計が進んでいると Firestore が読み込みを断ることがあるので、少し前の時刻で絞り込み、
- * それでも断られたら1日前の時刻で読み直す。
- */
+/** 公開中のお知らせ（ピン留めを先頭に、新しい順）。公開日時を未来に予約したものは入らない */
 export async function getPublishedNews(): Promise<News[]> {
-  const source = await getSource();
-  const load = (offsetMs: number) =>
-    source.query('news', [PUBLISHED, { field: 'publishAt', op: '<=', value: new Date(Date.now() - offsetMs) }]);
-  let docs: DocData[];
-  try {
-    docs = await load(60_000);
-  } catch (error) {
-    if (!(error instanceof NotVisibleError)) throw error;
-    docs = await load(24 * 60 * 60 * 1000);
-  }
+  const docs = await queryDue('news', 'published');
   return (docs as unknown as News[]).sort(
     (a, b) => Number(b.pinned) - Number(a.pinned) || b.publishAt.getTime() - a.publishAt.getTime(),
   );
@@ -134,8 +143,18 @@ export function getJob(slug: string): Promise<Job | null> {
   return getVisibleDoc<Job>(`jobs/${slug}`);
 }
 
+/** 公開中のスキルと、公開を予約して公開日時を過ぎたもの（奥義など） */
 export async function getSkills(jobSlug: string): Promise<Skill[]> {
-  return (await queryPublished<Skill>(`jobs/${jobSlug}/skills`)).sort(byOrder);
+  const path = `jobs/${jobSlug}/skills`;
+  const [published, due] = await Promise.all([
+    queryPublished<Skill>(path),
+    queryDue(path, 'scheduled').catch((error: unknown) => {
+      // 予約のものが読めなくても（インデックスの準備中など）、公開済みのスキルは出す
+      console.warn('公開を予約したスキルを読み込めませんでした。', error);
+      return [];
+    }),
+  ]);
+  return [...published, ...(due as unknown as Skill[])].sort(byOrder);
 }
 
 export async function getCraftables(jobSlug: string): Promise<Craftable[]> {

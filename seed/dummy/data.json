@@ -508,7 +508,7 @@
     "weapon": "【ダミー】片手剣と盾",
     "gauge": {
       "name": "【ダミー】ゲージ",
-      "description": "【ダミー】ゲージの説明です。"
+      "description": "【ダミー】ゲージの説明です。【ダミー】公開日時を過ぎた奥義で使う。"
     },
     "schools": [
       {
@@ -600,6 +600,34 @@
     "upper": true,
     "order": 4,
     "status": "draft"
+  },
+  "jobs/knight/skills/u1": {
+    "name": "【ダミー】予約中の奥義（見えてはいけない）",
+    "effect": "【ダミー】公開日時の前なので、見えてはいけない奥義です。",
+    "cooldownSec": 90,
+    "minLevel": 60,
+    "maxRank": 1,
+    "type": "active",
+    "school": "a",
+    "upper": true,
+    "ultimate": true,
+    "order": 5,
+    "status": "scheduled",
+    "publishAt": { "$rel": "+2d" }
+  },
+  "jobs/knight/skills/u2": {
+    "name": "【ダミー】公開日時を過ぎた奥義",
+    "effect": "【ダミー】予約した公開日時を過ぎたので見える奥義です。",
+    "cooldownSec": 120,
+    "minLevel": 60,
+    "maxRank": 1,
+    "type": "active",
+    "school": "b",
+    "upper": true,
+    "ultimate": true,
+    "order": 6,
+    "status": "scheduled",
+    "publishAt": { "$rel": "-1d" }
   },
   "jobs/wizard/skills/s1": {
     "name": "【ダミー】魔法1",

@@ -182,8 +182,75 @@ test('問い合わせを開いて、画像を確かめ、対応状況とメモ�
   expect(saved?.updatedBy).toHaveProperty('stringValue');
 });
 
+test('奥義の公開：予約した日時までは出ず、今すぐ公開すると出て、下書きに戻すと消える。名前が入った文章は「奥義」に直せる', async () => {
+  // ダミーデータ：公開日時を過ぎた奥義は出ていて、予約中の奥義は出ていない
+  await page.goto('/jobs/knight');
+  await expect(page.getByRole('rowheader', { name: /公開日時を過ぎた奥義/ })).toBeVisible();
+  await expect(page.getByRole('rowheader', { name: /予約中の奥義/ })).toHaveCount(0);
+
+  await page.goto('/admin/ultimates');
+  await expect(page.getByRole('heading', { name: '奥義の公開', level: 1 })).toBeVisible();
+  await expect(page.getByRole('row', { name: /予約中の奥義/ })).toBeVisible();
+  // 10日目は、日程設定（1日目 2026-12-24・18:00）から計算する
+  await expect(page.getByText('＝ 2027年1月2日 18:00')).toBeVisible();
+
+  // まとめて未来の日時に予約すると、公開日時を過ぎていた奥義も隠れる
+  await page.getByLabel('公開日時（日本時間）').fill(jstInput(60 * 24));
+  await page.getByRole('button', { name: 'この日時に予約' }).click();
+  await expect(page.getByText(/奥義 2件を「.+に公開（予約）」にしました/)).toBeVisible();
+  const u2 = await readFirestoreDoc('jobs/knight/skills/u2');
+  expect(u2?.status).toEqual({ stringValue: 'scheduled' });
+  expect(u2?.publishAt).toHaveProperty('timestampValue');
+
+  // 先に公開している職業の文章（ゲージの説明）に、奥義の名前が入っていると知らせ、「奥義」に直せる
+  const warning = page.getByRole('heading', { name: /奥義の名前が入っています/ });
+  await expect(warning).toBeVisible();
+  await expectAccessible(page, '/admin/ultimates（奥義の名前の警告）', ['color-contrast']);
+  await snap(page, '奥義の公開（予約・名前の警告）');
+  await page.getByRole('button', { name: '「奥義」に置き換えて保存' }).click();
+  await expect(page.getByText(/の文章を直しました/)).toBeVisible();
+  await expect(warning).toHaveCount(0);
+  const knight = await readFirestoreDoc('jobs/knight');
+  expect(JSON.stringify(knight?.gauge)).toContain('【ダミー】ゲージの説明です。奥義で使う。');
+
+  await page.goto('/jobs/knight');
+  await page.waitForLoadState('networkidle');
+  await expect(page.getByRole('rowheader', { name: /奥義/ })).toHaveCount(0);
+  await expect(page.getByText('公開日時を過ぎた奥義')).toHaveCount(0);
+
+  // 今すぐ公開する
+  await page.goto('/admin/ultimates');
+  await page.getByRole('button', { name: '今すぐ公開する' }).click();
+  await expect(page.getByText('奥義 2件を「公開（今すぐ）」にしました。')).toBeVisible();
+  await snap(page, '奥義の公開（公開したあと）');
+  await page.goto('/jobs/knight');
+  await expect(page.getByRole('rowheader', { name: /予約中の奥義/ })).toContainText('奥義・アクティブ');
+  await expect(page.getByRole('rowheader', { name: /公開日時を過ぎた奥義/ })).toBeVisible();
+  await snap(page, '職業の詳細（奥義を公開したあと）');
+
+  // 下書きに戻す
+  await page.goto('/admin/ultimates');
+  await page.getByRole('button', { name: '下書きに戻す' }).click();
+  await expect(page.getByText('奥義 2件を「下書き（公開しない）」にしました。')).toBeVisible();
+  const u1 = await readFirestoreDoc('jobs/knight/skills/u1');
+  expect(u1?.status).toEqual({ stringValue: 'draft' });
+  await page.goto('/jobs/knight');
+  await page.waitForLoadState('networkidle');
+  await expect(page.getByRole('rowheader', { name: /奥義/ })).toHaveCount(0);
+});
+
+test('スキルの編集：「公開を予約」には公開日時が要る', async () => {
+  await page.goto('/admin/d/jobs/knight/skills/u1');
+  await expect(page.getByLabel('奥義', { exact: true })).toBeChecked();
+  await page.getByLabel(/^公開状態/).selectOption('scheduled');
+  await page.getByLabel(/^公開日時/).fill('');
+  await page.getByRole('button', { name: '保存する' }).click();
+  await expect(page.getByText('「公開を予約」にするときは、「公開日時」を入れてください。')).toBeVisible();
+  await snap(page, 'スキルの編集（公開の予約）');
+});
+
 test('管理画面の文字と背景のコントラストが足りている', async () => {
-  for (const path of ['/admin', '/admin/inquiries', '/admin/floors', '/admin/c/news', '/admin/new/news', '/admin/site/home', '/admin/c/jobs']) {
+  for (const path of ['/admin', '/admin/inquiries', '/admin/floors', '/admin/ultimates', '/admin/c/news', '/admin/new/news', '/admin/site/home', '/admin/c/jobs', '/admin/c/jobs/knight/skills']) {
     await page.goto(path);
     await page.waitForLoadState('networkidle');
     await expectAccessible(page, path, ['color-contrast']);

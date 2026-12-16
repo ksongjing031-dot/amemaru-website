@@ -48,6 +48,8 @@ export interface CollectionDef {
   /** 公開・下書きの切り替えがあるか */
   hasStatus: boolean;
   help?: string;
+  /** 項目どうしの組み合わせの確認。問題があれば、その文を返す */
+  validateDoc?: (data: Record<string, unknown>) => string[];
 }
 
 const STATUS: FieldDef = {
@@ -60,6 +62,29 @@ const STATUS: FieldDef = {
   ],
   required: true,
 };
+
+/** スキルの公開状態（公開の予約ができる） */
+const SKILL_STATUS: FieldDef = {
+  key: 'status',
+  label: '公開状態',
+  type: 'select',
+  options: [
+    { value: 'draft', label: '下書き（公開しない）' },
+    { value: 'published', label: '公開' },
+    { value: 'scheduled', label: '公開を予約（公開日時になったら自動で公開）' },
+  ],
+  required: true,
+};
+
+/** 「公開を予約」と公開日時の組み合わせの確認 */
+export function validateSchedule(data: Record<string, unknown>, now = Date.now()): string[] {
+  const at = data.publishAt instanceof Date ? data.publishAt : null;
+  if (data.status === 'scheduled' && !at) return ['「公開を予約」にするときは、「公開日時」を入れてください。'];
+  if (data.status === 'published' && at && at.getTime() > now) {
+    return ['「公開」はすぐに公開されます。日時を決めて公開するときは「公開を予約」にしてください（または「公開日時」を空にしてください）。'];
+  }
+  return [];
+}
 
 const ORDER: FieldDef = { key: 'order', label: '並び順（小さいほど上）', type: 'number' };
 
@@ -224,7 +249,8 @@ export const COLLECTIONS: Record<string, CollectionDef> = {
     hasStatus: true,
     sort: byOrder,
     defaults: { type: 'active', status: 'draft', order: 1000, cooldownSec: null },
-    help: '上位職で開くスキルは、11日目まで下書きにしておきます。',
+    help: '上位職で開くスキルは、11日目まで下書きにしておきます。奥義の公開日時は、管理画面のトップの「奥義の公開」でまとめて予約できます。',
+    validateDoc: (data) => validateSchedule(data),
     fields: [
       { key: 'name', label: 'スキル名', type: 'text', required: true },
       { key: 'effect', label: '効果', type: 'textarea' },
@@ -246,8 +272,10 @@ export const COLLECTIONS: Record<string, CollectionDef> = {
       { key: 'maxRank', label: '最大の段', type: 'number', nullable: true },
       { key: 'conditions', label: '使用条件', type: 'text' },
       { key: 'upper', label: '上位職で開くスキル', type: 'checkbox' },
+      { key: 'ultimate', label: '奥義', type: 'checkbox', help: '「奥義の公開」で、まとめて公開日時を決められます。サイトでは「奥義」と表示します。' },
       ORDER,
-      STATUS,
+      SKILL_STATUS,
+      { key: 'publishAt', label: '公開日時（「公開を予約」のとき）', type: 'datetime', help: 'この日時になるまで、サイトにも通信にも出ません。' },
     ],
   },
   craftables: {

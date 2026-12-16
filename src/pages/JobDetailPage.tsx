@@ -159,6 +159,11 @@ function TextList({ items }: { items: string[] }) {
 
 const TYPE_LABEL: Record<string, string> = { active: 'アクティブ', passive: 'パッシブ', awakening: '覚醒' };
 
+/** スキル名の下に出す種類（例：奥義・アクティブ） */
+function skillLabel(skill: Skill) {
+  return [skill.ultimate ? '奥義' : '', skill.type ? (TYPE_LABEL[skill.type] ?? '') : ''].filter(Boolean).join('・');
+}
+
 function cooldownText(skill: Skill) {
   if (skill.type === 'passive' || skill.type === 'awakening') return '—';
   if (skill.cooldownSec === null || skill.cooldownSec === undefined) return '準備中';
@@ -201,7 +206,7 @@ function SkillTables({ skills, job }: { skills: Skill[]; job: Job }) {
                 <tr key={skill.id}>
                   <th scope="row">
                     {skill.name}
-                    {skill.type && <span className={styles.skillType}>{TYPE_LABEL[skill.type] ?? ''}</span>}
+                    {skillLabel(skill) && <span className={styles.skillType}>{skillLabel(skill)}</span>}
                   </th>
                   <td>{skill.effect || '準備中'}</td>
                   <td className={styles.nowrap}>{cooldownText(skill)}</td>

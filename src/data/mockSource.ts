@@ -23,11 +23,14 @@ function isVisible(path: string, data: Data): boolean {
       return true;
     case 'news':
       return data.status === 'published' && before(data.publishAt, now);
+    case 'jobs':
+      // スキル（jobs/{slug}/skills/{id}）は、公開を予約したものも公開日時を過ぎれば見える
+      if (path.split('/')[2] === 'skills' && data.status === 'scheduled') return before(data.publishAt, now);
+      return data.status === 'published';
     case 'ruleSections':
     case 'systems':
     case 'faqs':
     case 'modpackVersions':
-    case 'jobs':
       return data.status === 'published';
     case 'floors':
       return data.announced === true;
