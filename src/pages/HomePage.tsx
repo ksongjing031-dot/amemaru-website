@@ -20,7 +20,9 @@ import { displayNameOf, plannedDateOf, plannedLabel } from '../data/floors';
 import { useData } from '../data/useData';
 import { formatDate } from '../lib/date';
 import { usePageMeta } from '../lib/usePageMeta';
+import { youTubeIdFrom } from '../lib/youtube';
 import { HeroBackdrop } from './home/HeroBackdrop';
+import { TrailerVideo } from './home/TrailerVideo';
 import pageStyles from './page.module.css';
 import styles from './HomePage.module.css';
 
@@ -39,6 +41,7 @@ export default function HomePage() {
   const content = home.status === 'success' ? home.data : null;
   const latestModpack = modpacks.status === 'success' ? pickLatestModpack(modpacks.data) : null;
   const urgent = news.status === 'success' ? news.data.filter((n) => n.priority === 'urgent') : [];
+  const trailerId = content?.trailerUrl ? youTubeIdFrom(content.trailerUrl) : null;
 
   return (
     <>
@@ -90,6 +93,12 @@ export default function HomePage() {
       )}
 
       <div className={`container ${pageStyles.body}`}>
+        {trailerId && (
+          <Section id="trailer" title="トレーラー" en="TRAILER">
+            <TrailerVideo videoId={trailerId} />
+          </Section>
+        )}
+
         <Section id="news" title="最新のお知らせ" en="NEWS">
           <DataView
             state={news}

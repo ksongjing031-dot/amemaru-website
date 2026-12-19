@@ -4,7 +4,7 @@
  * （テストの準備と確認のためだけに使う。ブラウザの画面は、ふつうの人と同じくルールを通る）。
  */
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type BrowserContext, type Page } from '@playwright/test';
 
 export const PROJECT_ID = 'demo-amemaru';
 export const BUCKET = 'demo-amemaru.appspot.com';
@@ -55,6 +55,17 @@ export function collectErrors(page: Page): string[] {
   });
   page.on('pageerror', (error) => errors.push(`pageerror: ${error.message}`));
   return errors;
+}
+
+/** 1×1 の PNG（テスト用のサムネイル） */
+const PIXEL_PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=', 'base64');
+
+/** YouTube への通信を、テスト用の小さな応答に置き換える（外のサイトに頼らない） */
+export async function stubYouTube(context: BrowserContext) {
+  await context.route('https://i.ytimg.com/**', (route) => route.fulfill({ status: 200, contentType: 'image/png', body: PIXEL_PNG }));
+  await context.route('https://www.youtube-nocookie.com/**', (route) =>
+    route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>YouTube（テスト用）</title><p>YouTube（テスト用）</p>' }),
+  );
 }
 
 /** 横にはみ出していないか */

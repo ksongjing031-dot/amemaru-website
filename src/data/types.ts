@@ -88,6 +88,8 @@ export interface HomeContent extends Meta {
   characters?: Character[];
   /** 追加：キービジュアルの画像（未登録なら CSS の背景） */
   keyVisualUrl?: string;
+  /** 追加：トレーラー動画（YouTube の動画の URL）。空なら HOME に出さない */
+  trailerUrl?: string;
 }
 
 // ---------- 日程設定 ----------

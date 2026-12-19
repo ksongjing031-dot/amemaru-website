@@ -3,6 +3,7 @@
  * ここに項目を足せば、一覧・編集画面に自動で出る。
  */
 import { JOB_ROLES, NEWS_CATEGORIES, NEWS_PRIORITIES, SYSTEM_CATEGORIES } from '../data/types';
+import { youTubeIdFrom } from '../lib/youtube';
 
 export type FieldType =
   | 'text'
@@ -95,6 +96,12 @@ const byDateDesc = (key: string) => (a: Record<string, unknown>, b: Record<strin
   (b[key] instanceof Date ? (b[key] as Date).getTime() : 0) - (a[key] instanceof Date ? (a[key] as Date).getTime() : 0);
 
 /** GitHub Releases のURLか */
+/** トレーラー動画は YouTube の動画の URL だけ */
+export function validateTrailerUrl(value: unknown): string | null {
+  if (typeof value === 'string' && youTubeIdFrom(value)) return null;
+  return 'YouTube の動画の URL を入れてください（例：https://www.youtube.com/watch?v=… や https://youtu.be/…）。';
+}
+
 export function validateReleaseUrl(value: unknown): string | null {
   const url = String(value ?? '');
   const ok = /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/releases\/(download\/[^/\s]+\/[^/\s]+\.zip|tag\/[^/\s]+|latest(\/download\/[^/\s]+\.zip)?)$/.test(
@@ -395,6 +402,13 @@ export const SITE_CONTENTS: Record<string, SiteContentDef> = {
       { key: 'catchCopy', label: 'キャッチコピー', type: 'text' },
       { key: 'catchCopyCandidates', label: 'キャッチコピーの候補（メモ。サイトには出ません）', type: 'strings' },
       { key: 'keyVisualUrl', label: 'キービジュアル（未登録なら CSS の背景）', type: 'image' },
+      {
+        key: 'trailerUrl',
+        label: 'トレーラー動画（YouTube の URL）',
+        type: 'url',
+        help: 'YouTube の動画の URL です。「限定公開」の動画でも使えます。HOME のいちばん上に出て、再生ボタンを押すまで動画は読み込みません。空なら出しません。',
+        validate: validateTrailerUrl,
+      },
       { key: 'introText', label: '紹介文', type: 'markdown' },
       {
         key: 'features',
