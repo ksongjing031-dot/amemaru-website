@@ -4,7 +4,7 @@
  * Google ログインは、Auth Emulator のログイン画面で「新しいアカウント」を作って行う。
  */
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
-import { collectErrors, expectAccessible, readFirestoreDoc, registerAdmin, snap } from './helpers';
+import { collectErrors, expectAccessible, readFirestoreDoc, registerAdmin, snap, stubYouTube } from './helpers';
 
 test.describe.configure({ mode: 'serial' });
 
@@ -20,6 +20,7 @@ function jstInput(minutes: number): string {
 test.beforeAll(async ({ browser }) => {
   // アクセシビリティの検査（axe）は、newContext で作ったページでないと動かない
   context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  await stubYouTube(context);
   page = await context.newPage();
   errors = collectErrors(page);
   // 「公開しますか？」などの確認は、すべて「OK」にする
@@ -180,6 +181,32 @@ test('問い合わせを開いて、画像を確かめ、対応状況とメモ�
   expect(saved?.status).toEqual({ stringValue: 'in_progress' });
   expect(saved?.adminNote).toEqual({ stringValue: 'E2E で確認しました' });
   expect(saved?.updatedBy).toHaveProperty('stringValue');
+});
+
+test('トレーラー動画：YouTube の URL を入れて公開すると HOME に出て、再生を押したときだけプレイヤーを読み込む', async () => {
+  await page.goto('/admin/site/home');
+  const field = page.getByLabel('トレーラー動画（YouTube の URL）');
+  await field.fill('https://example.com/trailer.mp4');
+  await page.getByRole('button', { name: '公開する' }).click();
+  await expect(page.getByText(/YouTube の動画の URL を入れてください/)).toBeVisible();
+
+  await field.fill('https://youtu.be/dummyTrail1');
+  await page.getByRole('button', { name: '公開する' }).click();
+  await expect(page.getByText(/公開しました/)).toBeVisible();
+
+  await page.goto('/');
+  const play = page.getByRole('button', { name: 'トレーラーを再生する（YouTube）' });
+  await expect(play).toBeVisible();
+  await expect(page.getByRole('link', { name: 'YouTube で見る' })).toHaveAttribute('href', 'https://www.youtube.com/watch?v=dummyTrail1');
+  // 押すまで YouTube のプレイヤーは読み込まない
+  await expect(page.locator('iframe[src*="youtube"]')).toHaveCount(0);
+  await expectAccessible(page, 'HOME（トレーラー）');
+  await snap(page, 'HOME（トレーラー）');
+  await play.click();
+  await expect(page.locator('iframe[src*="youtube"]')).toHaveAttribute(
+    'src',
+    'https://www.youtube-nocookie.com/embed/dummyTrail1?autoplay=1&rel=0&playsinline=1',
+  );
 });
 
 test('奥義の公開：予約した日時までは出ず、今すぐ公開すると出て、下書きに戻すと消える。名前が入った文章は「奥義」に直せる', async () => {

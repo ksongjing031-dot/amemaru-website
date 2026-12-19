@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { COLLECTIONS, validateSchedule } from './schema';
+import { COLLECTIONS, SITE_CONTENTS, validateSchedule, validateTrailerUrl } from './schema';
 
 const NOW = new Date('2026-12-24T18:00:00+09:00').getTime();
 
@@ -23,5 +23,20 @@ describe('validateSchedule（スキルの公開の予約）', () => {
     expect(COLLECTIONS.skills.validateDoc?.({ status: 'scheduled' })).toHaveLength(1);
     const status = COLLECTIONS.skills.fields.find((f) => f.key === 'status');
     expect(status?.options?.map((o) => o.value)).toEqual(['draft', 'published', 'scheduled']);
+  });
+});
+
+describe('validateTrailerUrl（HOME のトレーラー動画）', () => {
+  it('YouTube の動画の URL だけを受け付ける', () => {
+    expect(validateTrailerUrl('https://www.youtube.com/watch?v=dQw4w9WgXcQ')).toBeNull();
+    expect(validateTrailerUrl('https://youtu.be/dQw4w9WgXcQ')).toBeNull();
+    expect(validateTrailerUrl('https://example.com/trailer.mp4')).toMatch(/YouTube の動画の URL/);
+    expect(validateTrailerUrl('https://www.youtube.com/@amemaru')).toMatch(/YouTube の動画の URL/);
+  });
+
+  it('HOME の編集画面で使われる', () => {
+    const field = SITE_CONTENTS.home.fields.find((f) => f.key === 'trailerUrl');
+    expect(field?.type).toBe('url');
+    expect(field?.validate).toBe(validateTrailerUrl);
   });
 });

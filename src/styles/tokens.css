@@ -63,6 +63,8 @@
   --glow-text: none;
   --glow-text-accent: none;
   --shadow-card: 0 1px 3px rgb(16 24 40 / 0.08), 0 6px 16px rgb(16 24 40 / 0.06);
+  /* 動画の枠（読み込むまでと、動画のまわり） */
+  --video-bg: #0e1422;
   /* ロゴ（文字のグラデーションと、結晶の菱形） */
   --logo-fill: linear-gradient(180deg, #2a4a7f 0%, #13233f 100%);
   --logo-mark: linear-gradient(
