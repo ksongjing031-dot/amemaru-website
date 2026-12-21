@@ -6,14 +6,17 @@ interface SectionProps {
   title: string;
   /** 見出しの右に小さく出す英語（飾り） */
   en?: string;
+  /** 白い枠で囲む（長い文章を読みやすくする。RULES の章と同じ見た目） */
+  boxed?: boolean;
   children: ReactNode;
 }
 
 /** ページの中の1つのまとまり（見出し付き） */
-export function Section({ id, title, en, children }: SectionProps) {
+export function Section({ id, title, en, boxed = false, children }: SectionProps) {
   const headingId = id ? `${id}-title` : undefined;
+  const className = boxed ? `${styles.section} ${styles.sectionBoxed}` : styles.section;
   return (
-    <section id={id} className={styles.section} aria-labelledby={headingId}>
+    <section id={id} className={className} aria-labelledby={headingId}>
       <h2 id={headingId} className={styles.sectionTitle}>
         <span>{title}</span>
         {en && (
