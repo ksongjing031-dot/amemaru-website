@@ -49,20 +49,22 @@ export default function SystemDetailPage() {
                   ...(s.images?.length ? [{ id: 'images', label: '画像' }] : []),
                 ]}
               />
-              {PARTS.map((part) => (
-                <Section key={part.id} id={part.id} title={part.title} en={part.en}>
-                  {s[part.key] ? <Markdown source={s[part.key]} /> : <Empty compact />}
-                </Section>
-              ))}
-              {s.images && s.images.length > 0 && (
-                <Section id="images" title="画像" en="IMAGES">
-                  <div className={common.grid}>
-                    {s.images.map((image) => (
-                      <ImageOrPlaceholder key={image.url} src={image.url} alt={image.alt ?? s.name} />
-                    ))}
-                  </div>
-                </Section>
-              )}
+              <div className={pageStyles.boxStack}>
+                {PARTS.map((part) => (
+                  <Section key={part.id} id={part.id} title={part.title} en={part.en} boxed>
+                    {s[part.key] ? <Markdown source={s[part.key]} /> : <Empty compact />}
+                  </Section>
+                ))}
+                {s.images && s.images.length > 0 && (
+                  <Section id="images" title="画像" en="IMAGES" boxed>
+                    <div className={common.grid}>
+                      {s.images.map((image) => (
+                        <ImageOrPlaceholder key={image.url} src={image.url} alt={image.alt ?? s.name} />
+                      ))}
+                    </div>
+                  </Section>
+                )}
+              </div>
             </>
           )}
         </DataView>
