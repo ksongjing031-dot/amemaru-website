@@ -95,19 +95,28 @@ const byOrder = (a: Record<string, unknown>, b: Record<string, unknown>) => Numb
 const byDateDesc = (key: string) => (a: Record<string, unknown>, b: Record<string, unknown>) =>
   (b[key] instanceof Date ? (b[key] as Date).getTime() : 0) - (a[key] instanceof Date ? (a[key] as Date).getTime() : 0);
 
-/** GitHub Releases のURLか */
 /** トレーラー動画は YouTube の動画の URL だけ */
 export function validateTrailerUrl(value: unknown): string | null {
   if (typeof value === 'string' && youTubeIdFrom(value)) return null;
   return 'YouTube の動画の URL を入れてください（例：https://www.youtube.com/watch?v=… や https://youtu.be/…）。';
 }
 
+/** GitHub Releases のURLか（MODパックの ZIP） */
 export function validateReleaseUrl(value: unknown): string | null {
   const url = String(value ?? '');
   const ok = /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/releases\/(download\/[^/\s]+\/[^/\s]+\.zip|tag\/[^/\s]+|latest(\/download\/[^/\s]+\.zip)?)$/.test(
     url,
   );
   return ok ? null : 'GitHub の Releases のURL（https://github.com/…/releases/download/…/〇〇.zip）を入れてください。';
+}
+
+/** GitHub Releases の jar のURLか（MOD本体）。ボタンからそのままダウンロードできるよう、jar への直接のリンクだけを受け付ける */
+export function validateJarReleaseUrl(value: unknown): string | null {
+  const url = String(value ?? '');
+  const ok = /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/releases\/(download\/[^/\s]+|latest\/download)\/[^/\s]+\.jar$/.test(url);
+  return ok
+    ? null
+    : 'GitHub の Releases にある jar のURL（https://github.com/…/releases/download/…/amemaru-〇〇.jar）を入れてください。';
 }
 
 const NAMED_TEXT: FieldDef[] = [
@@ -148,6 +157,40 @@ export const COLLECTIONS: Record<string, CollectionDef> = {
       { key: 'fileSize', label: 'ファイルサイズ', type: 'text', help: '例：約 120 MB' },
       { key: 'minecraftVersion', label: 'Minecraft のバージョン', type: 'text' },
       { key: 'forgeVersion', label: 'Forge のバージョン', type: 'text' },
+      { key: 'releasedAt', label: '公開日', type: 'datetime', required: true },
+      { key: 'isLatest', label: '最新版にする', type: 'checkbox' },
+      STATUS,
+      { key: 'changelog', label: '更新内容', type: 'markdown' },
+    ],
+  },
+  modVersions: {
+    title: 'MOD本体（amemaru）',
+    titleField: 'version',
+    idMode: 'auto',
+    hasStatus: true,
+    sort: byDateDesc('releasedAt'),
+    defaults: { status: 'draft', isLatest: true, changelog: '' },
+    help:
+      'アップデートのときに、遊ぶ人が mods フォルダで入れ替える amemaru の jar です。先に GitHub の Releases に jar を置いてから、そのURLを登録します。' +
+      '「最新版にする」をオンにして保存すると、ほかの版は自動で最新版ではなくなります。はじめかたの「amemaru をダウンロード」ボタンは、公開中の最新版へリンクします。' +
+      'サーバーの mods の jar も、同じ版にしてください（違うと接続できません）。',
+    fields: [
+      {
+        key: 'version',
+        label: 'バージョン',
+        type: 'text',
+        required: true,
+        help: '例：0.3.1。jar の名前の数字が前と同じときは「0.3.0（12月24日）」のように日付を足すと、遊ぶ人が見分けられます。',
+      },
+      {
+        key: 'downloadUrl',
+        label: 'ダウンロードURL（GitHub Releases の jar）',
+        type: 'url',
+        required: true,
+        validate: validateJarReleaseUrl,
+        help: 'Releases のページで jar のファイル名を右クリックし、「リンクのアドレスをコピー」したものを貼ります。',
+      },
+      { key: 'fileSize', label: 'ファイルサイズ', type: 'text', help: '例：約 135 MB' },
       { key: 'releasedAt', label: '公開日', type: 'datetime', required: true },
       { key: 'isLatest', label: '最新版にする', type: 'checkbox' },
       STATUS,
@@ -482,7 +525,19 @@ export const SITE_CONTENTS: Record<string, SiteContentDef> = {
           ORDER,
         ],
       },
-      { key: 'updateGuide', label: 'アップデートのしかた', type: 'markdown' },
+      {
+        key: 'updateSteps',
+        label: 'アップデートの手順（amemaru の入れ替え）',
+        type: 'objects',
+        help: '「アップデートのしかた」に番号つきで出ます。手順の上には「amemaru をダウンロード」ボタンが自動で出ます。',
+        fields: [
+          { key: 'title', label: '見出し', type: 'text' },
+          { key: 'body', label: '本文', type: 'markdown' },
+          { key: 'imageUrl', label: '画像', type: 'image' },
+          ORDER,
+        ],
+      },
+      { key: 'updateGuide', label: 'アップデートの補足（手順の下に出ます）', type: 'markdown' },
     ],
   },
   penalties: {

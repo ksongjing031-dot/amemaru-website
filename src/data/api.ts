@@ -14,6 +14,7 @@ import type {
   Gimmick,
   HomeContent,
   Job,
+  ModVersion,
   ModpackVersion,
   News,
   PenaltiesContent,
@@ -108,9 +109,28 @@ export async function getModpackVersions(): Promise<ModpackVersion[]> {
   return versions.sort((a, b) => b.releasedAt.getTime() - a.releasedAt.getTime());
 }
 
-/** 最新版（isLatest のもの。なければいちばん新しいもの） */
-export function pickLatestModpack(versions: ModpackVersion[]): ModpackVersion | null {
+/** MOD本体（amemaru）の jar。新しい順 */
+export async function getModVersions(): Promise<ModVersion[]> {
+  const versions = await queryPublished<ModVersion>('modVersions');
+  return versions.sort((a, b) => b.releasedAt.getTime() - a.releasedAt.getTime());
+}
+
+/** 最新版（isLatest のもの。なければいちばん新しいもの）。新しい順に並べた一覧を渡す */
+export function pickLatest<T extends { isLatest: boolean }>(versions: T[]): T | null {
   return versions.find((v) => v.isLatest) ?? versions[0] ?? null;
+}
+
+
+/** jar のURLからファイル名を取り出す（例：amemaru-1.20.1-0.3.0.jar）。取り出せなければ null */
+export function jarFileName(url: string): string | null {
+  const last = url.split(/[?#]/)[0].split('/').pop() ?? '';
+  let name = last;
+  try {
+    name = decodeURIComponent(last);
+  } catch {
+    // そのまま使う
+  }
+  return /\.jar$/i.test(name) ? name : null;
 }
 
 export async function getFaqs(): Promise<Faq[]> {

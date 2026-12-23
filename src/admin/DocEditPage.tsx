@@ -11,8 +11,8 @@ type Obj = Record<string, unknown>;
 
 /** 保存のときに、ほかのデータもそろえる（最新版の切り替え・ルールの最終更新日） */
 async function afterSave(collectionPath: string, path: string, data: Obj) {
-  if (collectionPath === 'modpackVersions' && data.isLatest === true) {
-    const others = (await listDocs('modpackVersions')).filter((d) => d.path !== path && d.isLatest === true);
+  if ((collectionPath === 'modpackVersions' || collectionPath === 'modVersions') && data.isLatest === true) {
+    const others = (await listDocs(collectionPath)).filter((d) => d.path !== path && d.isLatest === true);
     if (others.length > 0) await updateMany(others.map((d) => ({ path: d.path, data: { isLatest: false } })));
   }
   if (collectionPath === 'ruleSections' && data.status === 'published') {

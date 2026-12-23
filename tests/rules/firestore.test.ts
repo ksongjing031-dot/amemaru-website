@@ -207,6 +207,7 @@ describe('書き込みは管理者だけ', () => {
     'systems/party',
     'faqs/f1',
     'modpackVersions/v1',
+    'modVersions/m1',
     'jobs/knight',
     'jobs/knight/skills/s1',
     'jobs/weaponsmith/craftables/c1',
@@ -250,6 +251,18 @@ describe('公開・非公開', () => {
   it('一覧は公開済みで絞り込んだときだけ読める', async () => {
     await assertSucceeds(getDocs(query(collection(guest(), 'jobs'), where('status', '==', 'published'))));
     await assertFails(getDocs(collection(guest(), 'jobs')));
+  });
+
+  it('MOD本体（amemaru）の jar：公開済みだけ読め、一覧は公開済みで絞り込んだときだけ読める', async () => {
+    await seed({
+      'modVersions/latest': { version: '0.3.1', status: 'published', isLatest: true },
+      'modVersions/next': { version: '0.4.0', status: 'draft', isLatest: false },
+    });
+    await assertSucceeds(getDoc(doc(guest(), 'modVersions/latest')));
+    await assertFails(getDoc(doc(guest(), 'modVersions/next')));
+    await assertSucceeds(getDocs(query(collection(guest(), 'modVersions'), where('status', '==', 'published'))));
+    await assertFails(getDocs(collection(guest(), 'modVersions')));
+    await assertSucceeds(getDoc(doc(admin(), 'modVersions/next')));
   });
 
   it('siteContent は全員が読め、siteContentDrafts は管理者だけ', async () => {
