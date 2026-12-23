@@ -99,3 +99,49 @@ export function sameValue(a, b) {
 export function changedFields(existing, incoming, fields) {
   return fields.filter((key) => key in incoming && !sameValue(existing[key], incoming[key]));
 }
+
+/** ボスの合図のうち、技ではなく状態を知らせるもの（よろめいた・無防備になった など）。特殊スキルには載せない */
+export const BOSS_STATE_CASTS = new Set(['stagger', 'staggered', 'open', 'kneel', 'falter', 'broken']);
+
+/**
+ * ボスの合図（ja_jp.json の cast.amemaru.<ボス>.<key>）を、特殊スキルとして載せてよいか。
+ * - 「みんなで受ける一撃」（share）は、敵の定義に raid: true のあるボスだけが使う（MOD の 11月25日の決定）。
+ *   ほかのボスの lang に残っている文は、もう使われていない
+ * - よろめいた・無防備になった などは、技ではなく状態の合図なので載せない
+ * @param {string} key
+ * @param {{ raid?: boolean } | undefined} enemy
+ */
+export function isListedSpecialCast(key, enemy) {
+  if (BOSS_STATE_CASTS.has(key)) return false;
+  if (key === 'share' && enemy?.raid !== true) return false;
+  return true;
+}
+
+/**
+ * ボスのHPと、その補足の文。MOD のボスの部屋と同じ計算にする：
+ * 敵の基準のHP × 人数の補正 × HPの倍率（サーバーの設定 enemyHpMultiplier × bossHpMultiplier）。
+ * 人数の補正は 1 + hp_per_extra_player × (max(人数, hp_min_players) − 1)。
+ * @param {object} p
+ * @param {number | undefined} p.baseHp 敵の定義の stats.hp
+ * @param {number | undefined} p.perExtra 階の boss_room.hp_per_extra_player
+ * @param {number} [p.minPlayers] 階の boss_room.hp_min_players（これより少なくても、この人数ぶん）
+ * @param {number} [p.groupSize] 何人で1人ぶんと数えるか（19階の四門の番人は4。ほかは1）
+ * @param {number} [p.multiplier] HPの倍率
+ * @param {number | null} [p.examplePlayers] 例に出す人数（階の boss_room.max_players）
+ * @returns {{ hp: number | null, note: string }}
+ */
+export function bossHpInfo({ baseHp, perExtra, minPlayers = 1, groupSize = 1, multiplier = 1, examplePlayers = null }) {
+  if (typeof baseHp !== 'number') return { hp: null, note: '' };
+  if (typeof perExtra !== 'number') return { hp: Math.round(baseHp * multiplier), note: '' };
+  const min = Math.max(1, Math.floor(minPlayers));
+  const size = Math.max(1, Math.floor(groupSize));
+  const hpFor = (players) => Math.round(baseHp * (1 + perExtra * (Math.max(Math.ceil(players / size), min) - 1)) * multiplier);
+  const step = Math.round(baseHp * perExtra * multiplier);
+  const fmt = (value) => value.toLocaleString('ja-JP');
+  const same = min * size; // この人数までは、HPが同じ
+  const head = same <= 1 ? '1人のときの値' : `1〜${same}人のときの値（ひとりでも${same}人ぶん）`;
+  const unit = size === 1 ? '1人' : `${size}人`;
+  let note = `${head}。${same + 1}人目からは${unit}増えるごとに ${fmt(step)} ずつ増えます`;
+  if (Number.isInteger(examplePlayers) && examplePlayers > same) note += `（${examplePlayers}人なら ${fmt(hpFor(examplePlayers))}）`;
+  return { hp: hpFor(1), note };
+}

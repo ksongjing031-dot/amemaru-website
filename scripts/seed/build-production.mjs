@@ -20,7 +20,7 @@
  */
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { basename, join, relative, resolve } from 'node:path';
-import { replaceNames } from './lib.mjs';
+import { bossHpInfo, isListedSpecialCast, replaceNames } from './lib.mjs';
 
 const modRoot = resolve(process.argv[2] ?? '../amemaru-lost-connection');
 const outDir = resolve(process.argv[3] ?? 'seed/production/out');
@@ -50,6 +50,18 @@ const rel = (path) => relative(modRoot, path);
 const local = (id = '') => id.replace(/^amemaru:/, '');
 
 const lang = await readJson(join(res, 'assets/amemaru/lang/ja_jp.json'));
+
+// サーバーの設定の初期値（MOD の ServerConfig.java）。サーバーで変えていれば、ゲームではそちらが効く
+const serverConfigPath = join(modRoot, 'src/main/java/jp/amemaru/lostconnection/core/config/ServerConfig.java');
+const serverConfig = await readFile(serverConfigPath, 'utf8').catch(() => '');
+const configNumber = (key) => {
+  const m = new RegExp(`define(?:InRange)?\\("${key}",\\s*([0-9.]+)`).exec(serverConfig);
+  if (m) return Number(m[1]);
+  problems.push(`サーバーの設定 ${key} の初期値が ServerConfig.java に見つからないので、1 として計算しました`);
+  return 1;
+};
+// ボスのHPにかかる倍率（敵ぜんぶの倍率 × ボスの倍率）
+const bossHpMultiplier = configNumber('enemyHpMultiplier') * configNumber('bossHpMultiplier');
 
 // Minecraft 本体のアイテム（MOD の lang にはない）
 const VANILLA_NAMES = { 'minecraft:bread': 'パン' };
@@ -350,12 +362,24 @@ for (const file of floorFiles) {
     return { name: d[0].trim(), description: d.slice(1).join(' ― ').trim() };
   };
   const attackPatterns = casts.filter(([key]) => skillKeys.includes(key.split('.').pop())).map(([, text]) => split(text));
-  const specialSkills = casts.filter(([key]) => !skillKeys.includes(key.split('.').pop())).map(([, text]) => split(text));
+  // 技の一覧にない合図のうち、もう使われていない「みんなで受ける一撃」と、状態の合図（よろめいた など）は載せない
+  const specialSkills = casts
+    .filter(([key]) => !skillKeys.includes(key.split('.').pop()) && isListedSpecialCast(key.split('.').pop(), enemy))
+    .map(([, text]) => split(text));
   const tips = Object.entries(lang)
     .filter(([key]) => key.startsWith(`boss.amemaru.${bossId}.tip.`))
     .map(([, text]) => `- ${text}`)
     .join('\n');
-  const extra = floor.boss_room?.hp_per_extra_player;
+  const room = floor.boss_room ?? {};
+  // 19階の四門の番人は、4人で1人ぶんと数える（MOD の GateCore）
+  const hpInfo = bossHpInfo({
+    baseHp: enemy.stats?.hp,
+    perExtra: room.hp_per_extra_player,
+    minPlayers: room.hp_min_players ?? 1,
+    groupSize: bossId === 'gate_core' ? 4 : 1,
+    multiplier: bossHpMultiplier,
+    examplePlayers: room.max_players ?? null,
+  });
 
   put(
     `bosses/${bossId}`,
@@ -365,8 +389,8 @@ for (const file of floorFiles) {
       releaseAt: null,
       name: enemy.name ?? entityName(bossId),
       imageUrl: '',
-      hp: enemy.stats?.hp ?? null,
-      hpNote: typeof extra === 'number' ? `1人のときの値。部屋に入った人数が1人増えるごとに${Math.round(extra * 100)}%増えます` : '',
+      hp: hpInfo.hp,
+      hpNote: hpInfo.note,
       basicInfo: typeof enemy.level === 'number' ? `レベル ${enemy.level}` : '',
       attackPatterns,
       specialSkills,
@@ -376,7 +400,7 @@ for (const file of floorFiles) {
     },
     { availableDay: n },
   );
-  source(`bosses/${bossId}`, enemyPath, 'name, level, stats.hp（+ 階の boss_room.hp_per_extra_player）、攻撃名は ja_jp.json の cast.*、攻略のヒントは boss.*.tip.*');
+  source(`bosses/${bossId}`, enemyPath, 'name, level, stats.hp（× 階の boss_room の hp_min_players・hp_per_extra_player の人数の補正 × ServerConfig の enemyHpMultiplier・bossHpMultiplier の初期値）、攻撃名は ja_jp.json の cast.*（みんなで受ける一撃はレイドのボスだけ・状態の合図は除く）、攻略のヒントは boss.*.tip.*');
 }
 
 // 奥義の名前は、奥義の公開日時まで出さない。先に公開する文章（職業のゲージの説明など）では「奥義」と書く
