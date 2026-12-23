@@ -130,7 +130,9 @@ export interface StartContent extends Meta {
   ramNote?: string;
   serverAddress?: string;
   steps?: StartStep[];
-  /** Markdown */
+  /** アップデートの手順（amemaru の jar の入れ替え。各手順に画像を1枚置ける） */
+  updateSteps?: StartStep[];
+  /** アップデートの補足（手順の下に出す。Markdown） */
   updateGuide?: string;
 }
 
@@ -141,6 +143,20 @@ export interface ModpackVersion extends WithId, Meta {
   fileSize: string;
   minecraftVersion: string;
   forgeVersion: string;
+  /** Markdown */
+  changelog: string;
+  releasedAt: Date;
+  isLatest: boolean;
+  status: Status;
+}
+
+/** MOD本体（amemaru）の jar。アップデートのときは、遊ぶ人がこれだけを mods フォルダで入れ替える */
+export interface ModVersion extends WithId, Meta {
+  version: string;
+  /** GitHub Releases の jar のURL */
+  downloadUrl: string;
+  /** 表示用（例：約 135 MB） */
+  fileSize: string;
   /** Markdown */
   changelog: string;
   releasedAt: Date;

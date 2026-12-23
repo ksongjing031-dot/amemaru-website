@@ -10,11 +10,12 @@ import { Section } from '../components/ui/Section';
 import { Skeleton } from '../components/ui/Skeleton';
 import {
   getAnnouncedFloors,
+  getModVersions,
   getModpackVersions,
   getPublishedNews,
   getSiteContent,
   isFloorReleased,
-  pickLatestModpack,
+  pickLatest,
 } from '../data/api';
 import { displayNameOf, plannedDateOf, plannedLabel } from '../data/floors';
 import { useData } from '../data/useData';
@@ -37,9 +38,13 @@ export default function HomePage() {
   const home = useData('siteContent/home', () => getSiteContent('home'));
   const news = useData('news', getPublishedNews);
   const modpacks = useData('modpackVersions', getModpackVersions);
+  const mods = useData('modVersions', getModVersions);
 
   const content = home.status === 'success' ? home.data : null;
-  const latestModpack = modpacks.status === 'success' ? pickLatestModpack(modpacks.data) : null;
+  // アップデートは amemaru（MOD本体）だけを入れ替えるので、登録されていればそちらの版を出す（両方の読み込みを待ってから出す）
+  const versionsReady = modpacks.status !== 'loading' && mods.status !== 'loading';
+  const latestMod = versionsReady && mods.status === 'success' ? pickLatest(mods.data) : null;
+  const latestModpack = versionsReady && modpacks.status === 'success' ? pickLatest(modpacks.data) : null;
   const urgent = news.status === 'success' ? news.data.filter((n) => n.priority === 'urgent') : [];
   const trailerId = content?.trailerUrl ? youTubeIdFrom(content.trailerUrl) : null;
 
@@ -55,7 +60,11 @@ export default function HomePage() {
               はじめかた・ダウンロード
             </Link>
             <p className={styles.version} aria-live="polite">
-              {latestModpack ? (
+              {latestMod ? (
+                <>
+                  最新の amemaru：<strong>ver. {latestMod.version}</strong>（{formatDate(latestMod.releasedAt)}）
+                </>
+              ) : latestModpack ? (
                 <>
                   最新のMODパック：<strong>ver. {latestModpack.version}</strong>（{formatDate(latestModpack.releasedAt)}）
                 </>

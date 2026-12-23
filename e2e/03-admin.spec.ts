@@ -108,6 +108,33 @@ test('MODパックの新しい版を登録すると、ダウンロードボタ�
   await snap(page, 'はじめかた（新しい版）');
 });
 
+test('amemaru（MOD本体）の新しい版を登録すると、jar のダウンロードボタンの行き先が切り替わる', async () => {
+  const url = 'https://github.com/ksongjing031-dot/amemaru-lost-connection/releases/download/v9.9.9/amemaru-1.20.1-9.9.9.jar';
+  await page.goto('/admin/new/modVersions');
+  await page.getByLabel(/^バージョン/).fill('9.9.9');
+  // MODパックの ZIP や、GitHub の Releases 以外の URL は保存できない
+  await page
+    .getByLabel(/^ダウンロードURL/)
+    .fill('https://github.com/ksongjing031-dot/amemaru-lost-connection/releases/download/v9.9.9/AMEMARU-9.9.9.zip');
+  await page.getByLabel(/^公開日/).fill(jstInput(-5));
+  await page.getByLabel(/^公開状態/).selectOption('published');
+  await page.getByRole('button', { name: '保存する' }).click();
+  await expect(page.getByText(/Releases にある jar のURL/)).toBeVisible();
+
+  await page.getByLabel(/^ダウンロードURL/).fill(url);
+  await page.getByRole('button', { name: '保存する' }).click();
+  await expect(page.getByText('保存しました。')).toBeVisible();
+  await snap(page, 'MOD本体の編集');
+
+  // ダウンロード欄とアップデートのしかたの、両方のボタンが新しい版を指す
+  await page.goto('/start');
+  const buttons = page.getByRole('link', { name: 'amemaru をダウンロード（jar）' });
+  await expect(buttons).toHaveCount(2);
+  for (const button of await buttons.all()) await expect(button).toHaveAttribute('href', url);
+  await expect(page.getByText('amemaru-1.20.1-9.9.9.jar').first()).toBeVisible();
+  await snap(page, 'はじめかた（新しい amemaru）');
+});
+
 test('階を「今すぐ解放」すると、デプロイなしで攻略情報に出る', async () => {
   // 解放前は、階の詳細が読めない
   await page.goto('/guide/floors/3');

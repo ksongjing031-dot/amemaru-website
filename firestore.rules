@@ -73,6 +73,12 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // MOD本体（amemaru）の jar。アップデートのときに遊ぶ人が入れ替える
+    match /modVersions/{versionId} {
+      allow read: if isAdmin() || isPublished();
+      allow write: if isAdmin();
+    }
+
     match /jobs/{slug} {
       allow read: if isAdmin() || isPublished();
       allow write: if isAdmin();

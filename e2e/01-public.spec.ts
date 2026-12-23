@@ -77,6 +77,26 @@ test('公開されたMODパックの最新版へのダウンロードボタン�
   await expect(button).toHaveAttribute('href', /^https:\/\/github\.com\//);
 });
 
+test('アップデート用の amemaru（jar）は公開中の最新版へリンクし、入れ替えの手順が画像つきで出る', async ({ page }) => {
+  await page.goto('/start');
+  const buttons = page.getByRole('link', { name: 'amemaru をダウンロード（jar）' });
+  await expect(buttons).toHaveCount(2);
+  for (const button of await buttons.all()) {
+    await expect(button).toHaveAttribute('href', /\/releases\/download\/v0\.3\.1\/amemaru-1\.20\.1-0\.3\.1\.jar$/);
+  }
+  await expect(page.getByText('amemaru-1.20.1-0.3.1.jar').first()).toBeVisible();
+  // MODパックを作ったあとに amemaru が新しくなっているので、取り込んだあとの入れ替えを案内する
+  await expect(page.getByText(/このMODパックのあとに、新しい amemaru（ver\. 0\.3\.1）が出ています/)).toBeVisible();
+
+  const update = page.locator('#update');
+  await expect(update.getByRole('heading', { name: '【ダミー】amemaru を入れ替える' })).toBeVisible();
+  const shot = update.getByRole('img', { name: '【ダミー】右クリックして「フォルダを開く」の画面' });
+  await expect(shot).toHaveAttribute('src', '/images/start/update-2.webp');
+  const image = await page.request.get('/images/start/update-2.webp');
+  expect(image.ok()).toBe(true);
+  expect(image.headers()['content-type']).toContain('image/webp');
+});
+
 test('奥義：公開日時を過ぎたものは「奥義」と出て、予約中のものは出ない', async ({ page }) => {
   await page.goto('/jobs/knight');
   const revealed = page.getByRole('rowheader', { name: /【ダミー】公開日時を過ぎた奥義/ });

@@ -222,6 +222,7 @@ export function Field({ field, value, onChange, imageFolder }: FieldProps) {
       return (
         <fieldset className={styles.fieldset}>
           <legend className={styles.label}>{field.label}</legend>
+          {field.help && <p className={styles.help}>{field.help}</p>}
           {list.map((item, index) => (
             <div key={index} className={styles.objectItem}>
               <div className={styles.objectBar}>

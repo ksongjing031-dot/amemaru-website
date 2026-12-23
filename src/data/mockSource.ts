@@ -31,6 +31,7 @@ function isVisible(path: string, data: Data): boolean {
     case 'systems':
     case 'faqs':
     case 'modpackVersions':
+    case 'modVersions':
       return data.status === 'published';
     case 'floors':
       return data.announced === true;

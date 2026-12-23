@@ -120,7 +120,38 @@
         "order": 7
       }
     ],
-    "updateGuide": "【ダミー】アップデートのしかたの本文です。"
+    "updateSteps": [
+      {
+        "title": "【ダミー】最新の amemaru をダウンロードする",
+        "body": "【ダミー】上のボタンから jar をダウンロードします。",
+        "order": 1
+      },
+      {
+        "title": "【ダミー】CurseForge でプロファイルを探す",
+        "body": "【ダミー】手順2の本文です。",
+        "imageUrl": "/images/start/update-1.webp",
+        "order": 2
+      },
+      {
+        "title": "【ダミー】右クリックして「フォルダを開く」",
+        "body": "【ダミー】手順3の本文です。",
+        "imageUrl": "/images/start/update-2.webp",
+        "order": 3
+      },
+      {
+        "title": "【ダミー】mods フォルダを開く",
+        "body": "【ダミー】手順4の本文です。",
+        "imageUrl": "/images/start/update-3.webp",
+        "order": 4
+      },
+      {
+        "title": "【ダミー】amemaru を入れ替える",
+        "body": "【ダミー】手順5の本文です。\n\n- 古い jar を消す\n- 新しい jar を入れる",
+        "imageUrl": "/images/start/update-4.webp",
+        "order": 5
+      }
+    ],
+    "updateGuide": "【ダミー】アップデートの補足です。\n\n- 補足1\n- 補足2"
   },
   "siteContent/schedule": {
     "day1Date": "2026-12-24",
@@ -365,6 +396,39 @@
     "fileSize": "【ダミー】約 130 MB",
     "minecraftVersion": "1.20.1",
     "forgeVersion": "47.4.29",
+    "changelog": "【ダミー】下書きです。",
+    "releasedAt": {
+      "$rel": "+1d"
+    },
+    "isLatest": false,
+    "status": "draft"
+  },
+  "modVersions/m010": {
+    "version": "0.3.0",
+    "downloadUrl": "https://github.com/ksongjing031-dot/amemaru-lost-connection/releases/download/v0.3.0/amemaru-1.20.1-0.3.0.jar",
+    "fileSize": "【ダミー】約 135 MB",
+    "changelog": "【ダミー】最初の版です。",
+    "releasedAt": {
+      "$rel": "-3d"
+    },
+    "isLatest": false,
+    "status": "published"
+  },
+  "modVersions/m020": {
+    "version": "0.3.1",
+    "downloadUrl": "https://github.com/ksongjing031-dot/amemaru-lost-connection/releases/download/v0.3.1/amemaru-1.20.1-0.3.1.jar",
+    "fileSize": "【ダミー】約 136 MB",
+    "changelog": "【ダミー】変更点です。\n\n- 変更1\n- 変更2",
+    "releasedAt": {
+      "$rel": "-2h"
+    },
+    "isLatest": true,
+    "status": "published"
+  },
+  "modVersions/m030": {
+    "version": "0.4.0（下書き。見えてはいけない）",
+    "downloadUrl": "https://github.com/ksongjing031-dot/amemaru-lost-connection/releases/download/v0.4.0/amemaru-1.20.1-0.4.0.jar",
+    "fileSize": "【ダミー】約 140 MB",
     "changelog": "【ダミー】下書きです。",
     "releasedAt": {
       "$rel": "+1d"

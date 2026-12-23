@@ -3,18 +3,34 @@
   gap: var(--space-4);
 }
 
+/* ダウンロード：はじめての人（MODパック）とアップデートの人（amemaru）を横に並べる。片方だけなら横いっぱい */
+.downloads {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  gap: var(--space-4);
+  align-items: start;
+}
+
 .download {
   gap: var(--space-4);
   padding: var(--space-5);
   border-color: color-mix(in srgb, var(--color-accent) 60%, transparent);
 }
 
-.downloadHead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
+.audience {
+  display: inline-block;
+  margin-bottom: var(--space-1);
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  color: var(--color-accent-strong);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.kind {
+  font-size: var(--text-base);
+  color: var(--color-text-sub);
 }
 
 .versionName {
@@ -26,6 +42,12 @@
 
 .downloadButton {
   min-height: 52px;
+}
+
+/* カードの中のボタンは横いっぱい（2枚のカードでそろえる） */
+.cardButton {
+  width: 100%;
+  text-align: center;
 }
 
 .notice {
@@ -101,9 +123,52 @@
   gap: var(--space-2);
 }
 
-.stepImage {
+/* 手順の画像：画面の写しなので切り取らず、元の大きさまで（狭い画面では縮める） */
+.shotLink {
   grid-column: 1 / -1;
-  max-width: 640px;
+  justify-self: start;
+  display: block;
+  max-width: 100%;
+  line-height: 0;
+}
+
+.shot {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
+@media (min-width: 600px) {
+  .shotLink {
+    grid-column: 2;
+  }
+}
+
+/* アップデートのしかたの先頭のダウンロード */
+.updateDownload {
+  grid-template-columns: 1fr;
+  align-items: center;
+  border-color: color-mix(in srgb, var(--color-accent) 60%, transparent);
+}
+
+@media (min-width: 600px) {
+  .updateDownload {
+    grid-template-columns: 1fr auto;
+  }
+}
+
+.updateVersion {
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--color-accent-strong);
+}
+
+.notes {
+  gap: var(--space-2);
 }
 
 .server {
