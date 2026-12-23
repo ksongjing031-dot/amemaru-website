@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { changedFields, dateOfDay, matchesOnly, replaceNames, resolveSeedValue, sameValue } from './lib.mjs';
+import { bossHpInfo, changedFields, dateOfDay, isListedSpecialCast, matchesOnly, replaceNames, resolveSeedValue, sameValue } from './lib.mjs';
 
 const SCHEDULE = { day1Date: '2026-12-24', floorReleaseTime: '18:00' };
 
@@ -92,5 +92,43 @@ describe('replaceNames', () => {
 
   it('1文字の名前は使わない', () => {
     expect(replaceNames('技と技', ['技'])).toBe('技と技');
+  });
+});
+
+describe('bossHpInfo', () => {
+  it('1階のボス：ひとりでも2人ぶん・3人目から1人ごとに増える・倍率1.15', () => {
+    const info = bossHpInfo({ baseHp: 24000, perExtra: 0.6, minPlayers: 2, multiplier: 1.15, examplePlayers: 8 });
+    expect(info.hp).toBe(44160);
+    expect(info.note).toBe('1〜2人のときの値（ひとりでも2人ぶん）。3人目からは1人増えるごとに 16,560 ずつ増えます（8人なら 143,520）');
+  });
+
+  it('レイドのボス：6人より少なくても6人ぶん', () => {
+    const info = bossHpInfo({ baseHp: 520000, perExtra: 0.5, minPlayers: 6, multiplier: 1.15, examplePlayers: 18 });
+    expect(info.hp).toBe(2093000);
+    expect(info.note).toBe('1〜6人のときの値（ひとりでも6人ぶん）。7人目からは1人増えるごとに 299,000 ずつ増えます（18人なら 5,681,000）');
+  });
+
+  it('4人で1人ぶんと数えるボス', () => {
+    const info = bossHpInfo({ baseHp: 100000, perExtra: 0.45, minPlayers: 2, groupSize: 4, multiplier: 1.15, examplePlayers: 30 });
+    expect(info.hp).toBe(166750);
+    expect(info.note).toBe('1〜8人のときの値（ひとりでも8人ぶん）。9人目からは4人増えるごとに 51,750 ずつ増えます（30人なら 477,250）');
+  });
+
+  it('人数の補正がない・HPがないとき', () => {
+    expect(bossHpInfo({ baseHp: 1000, perExtra: undefined, multiplier: 1.15 })).toEqual({ hp: 1150, note: '' });
+    expect(bossHpInfo({ baseHp: undefined, perExtra: 0.6 })).toEqual({ hp: null, note: '' });
+  });
+});
+
+describe('isListedSpecialCast', () => {
+  it('みんなで受ける一撃は、レイドのボスだけ載せる', () => {
+    expect(isListedSpecialCast('share', {})).toBe(false);
+    expect(isListedSpecialCast('share', { raid: true })).toBe(true);
+  });
+
+  it('よろめいた・無防備になった などの状態は載せない', () => {
+    for (const key of ['stagger', 'staggered', 'open', 'kneel', 'falter', 'broken']) expect(isListedSpecialCast(key, { raid: true })).toBe(false);
+    expect(isListedSpecialCast('nova_in', {})).toBe(true);
+    expect(isListedSpecialCast('roar', {})).toBe(true);
   });
 });
